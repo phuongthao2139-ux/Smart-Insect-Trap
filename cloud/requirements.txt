@@ -1,0 +1,10 @@
+fastapi>=0.110
+uvicorn>=0.27
+pyjwt>=2.8
+paho-mqtt>=2.0
+pydantic>=2
+httpx>=0.27      # chỉ cần cho test
+pytest>=8        # chỉ cần cho test
+onnxruntime>=1.17   # chỉ cần cho /api/classify (phân loại ảnh thật)
+pillow>=10
+numpy>=1.26

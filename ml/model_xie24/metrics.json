@@ -1,0 +1,139 @@
+{
+ "dataset": "Xie24 (ảnh thật), đã bỏ trùng và chia theo nhóm ảnh gốc",
+ "n_train": 2743,
+ "n_val": 498,
+ "n_test": 591,
+ "n_unknown_tune": 430,
+ "n_unknown_test": 835,
+ "known_classes": 18,
+ "threshold": 0.8886,
+ "test_top1": 0.6667,
+ "test_trapped_correct": 0.2335,
+ "test_trapped_wrong_species": 0.0085,
+ "test_released": 0.758,
+ "unknown_test_false_trap": 0.0024,
+ "unknown_test_by_species": {
+  "Laodelphax striatellua": {
+   "n": 211,
+   "trapped": 0,
+   "rate": 0.0
+  },
+  "Mythimna separta": {
+   "n": 207,
+   "trapped": 1,
+   "rate": 0.0048
+  },
+  "Colaphellus bowvingi": {
+   "n": 212,
+   "trapped": 0,
+   "rate": 0.0
+  },
+  "Erthesina fullo": {
+   "n": 205,
+   "trapped": 1,
+   "rate": 0.0049
+  }
+ },
+ "per_class_recall": {
+  "Cifuna locuples": 1.0,
+  "Chilo suppressalis": 1.0,
+  "Eurydema gebleri": 0.8558,
+  "Chromatomyia horticola": 1.0,
+  "Eysacoris guttiger": 1.0,
+  "Dolerus tritici": 0.9,
+  "Pentfaleus major": 0.2577,
+  "Sitobion avenae": 0.7778,
+  "Aelia sibirica": 1.0,
+  "Nephotettix bipunctatus": 1.0,
+  "Tettigella viridis": 1.0,
+  "Colposcelis signata": 1.0,
+  "Maruca testulalis": 1.0,
+  "Atractomorpha sinensis": 1.0,
+  "Sympiezomias velatus": 0.6429,
+  "Sogatella furcifera": 1.0,
+  "Cletus punctiger": 1.0,
+  "Cnaphalocrocis medinalis": 1.0
+ },
+ "train_log": [
+  {
+   "stage": "head1",
+   "val_acc": 0.46586345381526106,
+   "t_min": 1.0
+  },
+  {
+   "stage": "head2",
+   "val_acc": 0.5,
+   "t_min": 1.8
+  },
+  {
+   "stage": "ft1",
+   "val_acc": 0.5823293172690763,
+   "t_min": 4.3
+  },
+  {
+   "stage": "ft2",
+   "val_acc": 0.5602409638554217,
+   "t_min": 6.8
+  },
+  {
+   "stage": "ft3",
+   "val_acc": 0.6726907630522089,
+   "t_min": 9.3
+  },
+  {
+   "stage": "ft4",
+   "val_acc": 0.7228915662650602,
+   "t_min": 11.8
+  },
+  {
+   "stage": "ft5",
+   "val_acc": 0.7289156626506024,
+   "t_min": 14.3
+  },
+  {
+   "stage": "ft6",
+   "val_acc": 0.7831325301204819,
+   "t_min": 16.8
+  },
+  {
+   "stage": "ft7",
+   "val_acc": 0.7469879518072289,
+   "t_min": 19.6
+  },
+  {
+   "stage": "ft8",
+   "val_acc": 0.7610441767068273,
+   "t_min": 22.2
+  },
+  {
+   "stage": "ft9",
+   "val_acc": 0.748995983935743,
+   "t_min": 25.0
+  },
+  {
+   "stage": "ft10",
+   "val_acc": 0.751004016064257,
+   "t_min": 27.5
+  },
+  {
+   "stage": "ft11",
+   "val_acc": 0.751004016064257,
+   "t_min": 30.0
+  },
+  {
+   "stage": "ft12",
+   "val_acc": 0.7610441767068273,
+   "t_min": 32.4
+  },
+  {
+   "stage": "ft13",
+   "val_acc": 0.7610441767068273,
+   "t_min": 34.9
+  },
+  {
+   "stage": "ft14",
+   "val_acc": 0.7650602409638554,
+   "t_min": 37.3
+  }
+ ]
+}

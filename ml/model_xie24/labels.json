@@ -1,0 +1,125 @@
+{
+ "input_size": 224,
+ "mean": [
+  0.485,
+  0.456,
+  0.406
+ ],
+ "std": [
+  0.229,
+  0.224,
+  0.225
+ ],
+ "threshold": 0.8886,
+ "classes": [
+  {
+   "id": 0,
+   "folder": "1-Cifuna locuples",
+   "species": "Cifuna locuples",
+   "role": "harmful"
+  },
+  {
+   "id": 1,
+   "folder": "11_Chilo suppressalis",
+   "species": "Chilo suppressalis",
+   "role": "harmful"
+  },
+  {
+   "id": 2,
+   "folder": "16_Eurydema gebleri",
+   "species": "Eurydema gebleri",
+   "role": "harmful"
+  },
+  {
+   "id": 3,
+   "folder": "18_Chromatomyia horticola",
+   "species": "Chromatomyia horticola",
+   "role": "harmful"
+  },
+  {
+   "id": 4,
+   "folder": "19_Eysacoris guttiger",
+   "species": "Eysacoris guttiger",
+   "role": "harmful"
+  },
+  {
+   "id": 5,
+   "folder": "20_Dolerus tritici",
+   "species": "Dolerus tritici",
+   "role": "harmful"
+  },
+  {
+   "id": 6,
+   "folder": "21_Pentfaleus major",
+   "species": "Pentfaleus major",
+   "role": "harmful"
+  },
+  {
+   "id": 7,
+   "folder": "22_Sitobion avenae",
+   "species": "Sitobion avenae",
+   "role": "harmful"
+  },
+  {
+   "id": 8,
+   "folder": "23_Aelia sibirica",
+   "species": "Aelia sibirica",
+   "role": "harmful"
+  },
+  {
+   "id": 9,
+   "folder": "24_Nephotettix bipunctatus",
+   "species": "Nephotettix bipunctatus",
+   "role": "harmful"
+  },
+  {
+   "id": 10,
+   "folder": "2_Tettigella viridis",
+   "species": "Tettigella viridis",
+   "role": "harmful"
+  },
+  {
+   "id": 11,
+   "folder": "3_Colposcelis signata",
+   "species": "Colposcelis signata",
+   "role": "harmful"
+  },
+  {
+   "id": 12,
+   "folder": "4_Maruca testulalis",
+   "species": "Maruca testulalis",
+   "role": "harmful"
+  },
+  {
+   "id": 13,
+   "folder": "5_Atractomorpha sinensis",
+   "species": "Atractomorpha sinensis",
+   "role": "harmful"
+  },
+  {
+   "id": 14,
+   "folder": "6_Sympiezomias velatus",
+   "species": "Sympiezomias velatus",
+   "role": "harmful"
+  },
+  {
+   "id": 15,
+   "folder": "7_Sogatella furcifera",
+   "species": "Sogatella furcifera",
+   "role": "harmful"
+  },
+  {
+   "id": 16,
+   "folder": "8_Cletus punctiger",
+   "species": "Cletus punctiger",
+   "role": "harmful"
+  },
+  {
+   "id": 17,
+   "folder": "9_Cnaphalocrocis medinalis",
+   "species": "Cnaphalocrocis medinalis",
+   "role": "harmful"
+  }
+ ],
+ "rule": "trap neu role==harmful va prob>=threshold, nguoc lai tha"
+}

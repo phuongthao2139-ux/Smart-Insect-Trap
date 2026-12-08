@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bẫy côn trùng thông minh - Dashboard</title>
+<style>
+:root{
+  --bg:#f4f6f3; --card:#ffffff; --ink:#1d2a22; --mute:#5f6f65; --line:#dfe5df;
+  --harm:#c0392b; --good:#2e8b57; --uv:#7b4bd1; --warn:#d68910; --ok:#2e8b57; --bad:#c0392b; --accent:#1f6f4a;
+}
+@media (prefers-color-scheme:dark){:root{--bg:#121714;--card:#1b231e;--ink:#e6efe8;--mute:#9fb0a4;--line:#2b362f;--harm:#ef6b5b;--good:#4cc185;--uv:#a984f0;--warn:#e9a93b;--accent:#4cc185}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,"Segoe UI",Roboto,sans-serif}
+header{padding:14px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;border-bottom:1px solid var(--line);background:var(--card)}
+h1{font-size:18px;margin:0;flex:1 1 260px}
+h1 small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;font-size:12px;border:1px solid var(--line);background:var(--bg)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--mute)}
+.on .dot{background:var(--ok)} .off .dot{background:var(--bad)} .warn .dot{background:var(--warn)}
+main{max-width:1180px;margin:0 auto;padding:16px 16px 40px;display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card h2{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 8px;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi .v{font-size:34px;font-weight:700;line-height:1.1}
+.kpi .s{color:var(--mute);font-size:12px}
+.bar{height:8px;background:var(--line);border-radius:5px;overflow:hidden;margin-top:8px}
+.bar>i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
+.row2{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+@media(max-width:860px){.row2{grid-template-columns:1fr}}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{padding:3px 10px;border-radius:6px;font-size:12px;border:1px solid var(--line);color:var(--mute)}
+.pill.act{color:#fff;border-color:transparent}
+.pill.uv.act{background:var(--uv)} .pill.in.act{background:#1aa3a3} .pill.fan.act{background:#2f80c8} .pill.door.act{background:var(--good)} .pill.ps.act{background:var(--warn)}
+.alert{display:none;padding:10px 14px;border-radius:10px;background:#fdecea;color:#7a1c12;border:1px solid #f3b7b0;font-weight:600}
+@media (prefers-color-scheme:dark){.alert{background:#3a1b17;color:#ffb4a8;border-color:#6b2f27}}
+.alert.show{display:block}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+.tag{padding:1px 8px;border-radius:99px;font-size:11px;color:#fff}
+.tag.h{background:var(--harm)} .tag.b{background:var(--good)} .tag.u{background:var(--warn)} .tag.r{background:#5b6bc0}
+.scroll{max-height:290px;overflow:auto}
+form.cfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+label{font-size:12px;color:var(--mute);display:block}
+form.cfg .wide{grid-column:span 2}
+@media(max-width:560px){form.cfg .wide{grid-column:auto}}
+input,select{width:100%;padding:7px 9px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+button{cursor:pointer;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+button.primary{background:var(--accent);color:#fff;border-color:transparent}
+button:disabled{opacity:.45;cursor:not-allowed}
+.btns{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+.canvasbox{position:relative;height:250px}
+.note{font-size:12px;color:var(--mute);margin-top:6px}
+.envgrid{display:grid;grid-template-columns:minmax(220px,1fr) 2fr;gap:16px;align-items:start}
+@media(max-width:860px){.envgrid{grid-template-columns:1fr}}
+.mode{border-radius:12px;padding:12px 14px;color:#fff;background:#4a5a52}
+.mode b{display:block;font-size:26px;line-height:1.15}
+.mode span{font-size:12px;opacity:.92}
+.mode.m0{background:#2c3e70}.mode.m1{background:#c98a10}.mode.m2{background:#2f6f9f}.mode.m3{background:#c0392b}.mode.m4{background:#4f7f8f}
+.meters{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.meter .v{font-size:22px;font-weight:700}
+.wx button.act{background:var(--accent);color:#fff;border-color:transparent}
+</style>
+</head>
+<body>
+<header>
+  <h1>Bẫy côn trùng thông minh <small>Đồ án IoT - Nhóm 12 · Web Dashboard (MQTT over WebSocket)</small></h1>
+  <span id="link" class="chip off"><i class="dot"></i><span>Chưa kết nối</span></span>
+  <span id="dev" class="chip"><i class="dot"></i><span>Thiết bị: chưa có dữ liệu</span></span>
+</header>
+
+<main>
+  <div id="alert" class="alert"></div>
+
+  <section class="card" id="trialCard">
+    <h2>Thả thử côn trùng (đánh giá độ chính xác)</h2>
+    <div class="btns" style="align-items:flex-end;gap:12px;flex-wrap:wrap">
+      <div><label>Số con có hại</label><input id="tH" type="number" min="0" max="2000" value="20" style="width:90px"></div>
+      <div><label>Số con có lợi</label><input id="tB" type="number" min="0" max="2000" value="10" style="width:90px"></div>
+      <button id="cTest">Thả thử</button>
+    </div>
+    <div class="scroll" style="margin-top:10px"><table><thead><tr><th>Thật sự là</th><th>Máy nói: có hại</th><th>Máy nói: có lợi</th><th>Máy nói: không chắc</th></tr></thead>
+      <tbody id="tRes"><tr><td colspan="4" class="note">Chưa có kết quả. Bấm "Thả thử" (cần đã kết nối MQTT và Wokwi đang chạy).</td></tr></tbody></table></div>
+    <div class="note" id="tSum"></div>
+    <h2 style="margin-top:14px">Chi tiết từng con (tối đa 40 con đầu)</h2>
+    <div class="scroll" style="max-height:280px"><table><thead><tr><th>#</th><th>Thật sự là</th><th>Kích thước</th><th>Màu</th><th>Máy nói</th><th>Tin cậy</th><th>Kết quả</th></tr></thead>
+      <tbody id="tDet"><tr><td colspan="7" class="note">Chưa có.</td></tr></tbody></table></div>
+    <div class="note">"Thật sự là" do camera ảo tự sinh ra theo nhãn đã chọn (kiểu muỗi/ruồi hoặc ong/bướm); bộ phân loại chỉ thấy kích thước và màu, không thấy nhãn. Đây là dữ liệu mô phỏng, không phải độ chính xác ngoài đời thực.</div>
+  </section>
+
+  <section class="card">
+    <h2>Kết nối</h2>
+    <form class="cfg" onsubmit="return false">
+      <div class="wide"><label>Broker (WebSocket)</label><input id="broker" value="wss://broker.hivemq.com:8884/mqtt" title="wss://broker.hivemq.com:8884/mqtt"></div>
+      <div class="wide"><label>Topic gốc</label><input id="root" value="huit/iot/nhom12/thao-demo-7391-smarttrap"></div>
+      <div><label>Mã thiết bị</label><input id="devid" value="trap01"></div>
+      <div><label>Token lệnh (nếu firmware bật CMD_TOKEN)</label><input id="tok" placeholder="để trống nếu không dùng"></div>
+      <div class="btns wide">
+        <button class="primary" id="bConnect">Kết nối MQTT</button>
+        <button id="bDemo">Chạy demo (dữ liệu giả)</button>
+        <button id="bReset" title="Bỏ các giá trị trình duyệt đã nhớ, quay về mặc định">Khôi phục mặc định</button>
+      </div>
+    </form>
+    <div class="note">Dashboard chỉ nhận dữ liệu khi firmware (Wokwi) đang chạy và dùng cùng broker, topic gốc và mã thiết bị. Không có Wokwi thì bấm "Chạy demo".</div>
+  </section>
+
+  <section class="kpis">
+    <div class="card kpi"><h2>Côn trùng có hại</h2><div class="v" id="kH" style="color:var(--harm)">0</div><div class="s">đã tiêu diệt / giữ lại</div></div>
+    <div class="card kpi"><h2>Côn trùng có lợi</h2><div class="v" id="kB" style="color:var(--good)">0</div><div class="s">đã thả ra an toàn</div></div>
+    <div class="card kpi"><h2>Pin</h2><div class="v"><span id="kV">-</span><span style="font-size:16px"> V</span></div><div class="s"><span id="kP">-</span>% dung lượng</div><div class="bar"><i id="barBat"></i></div></div>
+    <div class="card kpi"><h2>Khoang chứa</h2><div class="v"><span id="kBin">0</span><span style="font-size:16px" id="kBinU">%</span></div><div class="s" id="kBinS">còn trống</div><div class="bar"><i id="barBin"></i></div></div>
+    <div class="card kpi"><h2>Đồng bộ</h2><div class="v" id="kRep">0</div><div class="s">bản ghi gửi bù (offline)</div></div>
+  </section>
+
+  <section class="card">
+    <h2>Môi trường & chế độ hoạt động</h2>
+    <div class="envgrid">
+      <div>
+        <div class="mode" id="modeBox"><span>Chế độ hiện tại</span><b id="modeName">-</b><span id="modeDesc">Chưa có dữ liệu môi trường</span></div>
+        <div class="wx" id="wxBox" style="margin-top:10px">
+          <label>Chỉnh thời tiết (gửi thẳng xuống bẫy trên Wokwi, hoặc dùng cho DEMO)</label>
+          <div class="btns" style="margin-top:4px">
+            <button data-wx="day">☀ Ngày nắng</button><button data-wx="night">☾ Đêm</button><button data-wx="rain">🌧 Mưa</button>
+            <button data-wx="hot">Nóng 42°C</button><button data-wx="cold">Lạnh 13°C</button>
+          </div>
+          <div class="sliders" style="margin-top:10px;display:grid;grid-template-columns:auto 1fr 52px;gap:6px 10px;align-items:center">
+            <label for="sLx">Ánh sáng</label><input id="sLx" type="range" min="0" max="100" value="8"><span id="vLx">8%</span>
+            <label for="sRn">Mưa</label><input id="sRn" type="range" min="0" max="100" value="0"><span id="vRn">0%</span>
+            <label for="sTc">Nhiệt độ</label><input id="sTc" type="range" min="5" max="50" value="27"><span id="vTc">27°C</span>
+          </div>
+          <div class="btns" style="margin-top:8px"><button id="bWxApply" class="primary">Áp dụng</button><button id="bWxReal">Dùng cảm biến thật</button></div>
+          <div class="note" id="wxNote">Chọn một nút hoặc kéo thanh rồi bấm Áp dụng. Ngưỡng: tối &lt; 30%, sáng &gt; 45% ánh sáng; mưa ≥ 60% (tạnh phải khô 30 giây); nóng ≥ 40°C, lạnh ≤ 15°C.</div>
+        </div>
+      </div>
+      <div>
+        <div class="meters">
+          <div class="meter"><label>Nhiệt độ</label><div class="v"><span id="eT">-</span> °C</div></div>
+          <div class="meter"><label>Độ ẩm</label><div class="v"><span id="eH">-</span> %</div></div>
+          <div class="meter"><label>Ánh sáng</label><div class="v"><span id="eL">-</span> %</div><div class="bar"><i id="barL" style="background:#c98a10"></i></div></div>
+          <div class="meter"><label>Mưa</label><div class="v"><span id="eR">-</span> %</div><div class="bar"><i id="barR" style="background:#2f6f9f"></i></div></div>
+        </div>
+        <div class="canvasbox" style="height:170px;margin-top:10px"><canvas id="chEnv"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Sấy diệt côn trùng trong khoang (theo mẻ)</h2>
+    <div class="envgrid">
+      <div>
+        <div class="mode" id="heatBox" style="background:#5c6a62"><span>Trạng thái sấy</span><b id="heatName">-</b><span id="heatDesc">Chưa có dữ liệu</span></div>
+        <div class="btns" style="margin-top:10px">
+          <button id="cHeat">Sấy diệt ngay</button><button id="cHeatAutoOn">Bật tự sấy</button><button id="cHeatAutoOff">Tắt tự sấy</button>
+        </div>
+        <div class="note">Mỗi ngày 1 mẻ lúc nắng (chế độ NGÀY, pin ≥ 50%): nung khoang lên 60°C, giữ đủ thời gian ở điểm nguội nhất rồi mới tính là diệt xong. Mưa, tối hoặc pin tụt thì dừng, côn trùng được giữ lại cho mẻ sau.</div>
+      </div>
+      <div>
+        <div class="meters">
+          <div class="meter"><label>Nhiệt độ khoang</label><div class="v"><span id="hT">-</span> °C</div><div class="bar"><i id="barHT" style="background:#c0392b"></i></div></div>
+          <div class="meter"><label>Côn trùng chưa diệt</label><div class="v" id="hA">-</div></div>
+          <div class="meter"><label>Mẻ sấy xong</label><div class="v" id="hN">0</div></div>
+        </div>
+        <div class="canvasbox" style="height:170px;margin-top:10px"><canvas id="chHeat"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Trạng thái chấp hành</h2>
+    <div class="pills">
+      <span class="pill uv" id="pUV">Đèn dẫn dụ</span><span class="pill in" id="pIn">Quạt hút nhẹ (phễu)</span><span class="pill fan" id="pFan">Quạt hút mạnh (xuống khoang)</span>
+      <span class="pill door" id="pDoor">Cửa thả</span><span class="pill ps" id="pPS">Tiết kiệm điện</span>
+      <span class="chip" id="rssi"><span>RSSI: -</span></span><span class="chip" id="lastSeen"><span>Cập nhật: -</span></span>
+    </div>
+    <div class="meters" style="margin-top:12px">
+      <div class="meter"><label>Buồng chờ (cửa vào)</label><div class="v" id="sgName" style="font-size:18px">-</div></div>
+      <div class="meter"><label>Côn trùng đã vào buồng</label><div class="v" id="sgEn">-</div></div>
+      <div class="meter"><label>Đang chờ ngoài cửa</label><div class="v" id="sgWt">-</div></div>
+      <div class="meter"><label>Tỉ lệ hút / thả</label><div class="v" id="sgRate" style="font-size:18px">-</div></div>
+    </div>
+    <div class="note">Đèn dụ côn trùng tới phễu → quạt hút nhẹ kéo vào buồng chờ qua cửa một chiều → gom vài con rồi đóng cửa vào → camera phân loại cả đợt → tất cả có hại thì hút mạnh xuống khoang, có con có lợi/không chắc thì thả cả đợt.</div>
+  </section>
+
+  <div class="row2">
+    <section class="card">
+      <h2>Số lần bắt theo thời gian <select id="bucket" style="width:auto;float:right;padding:2px 6px">
+        <option value="10">10 giây</option><option value="30" selected>30 giây</option><option value="60">1 phút</option><option value="300">5 phút</option></select></h2>
+      <div class="canvasbox"><canvas id="chEvents"></canvas></div>
+    </section>
+    <section class="card">
+      <h2>Điện áp pin (V)</h2>
+      <div class="canvasbox"><canvas id="chBat"></canvas></div>
+    </section>
+  </div>
+
+  <div class="row2">
+    <section class="card">
+      <h2>Nhật ký sự kiện</h2>
+      <div class="scroll"><table><thead><tr><th>Thời gian</th><th>Kết quả</th><th>Tin cậy</th><th>Hành động</th><th>Ghi chú</th></tr></thead><tbody id="log"></tbody></table></div>
+    </section>
+    <section class="card">
+      <h2>Điều khiển từ xa</h2>
+      <div class="btns" style="flex-direction:column;align-items:stretch">
+        <button id="cInH" style="border-color:var(--harm)">🪰 Thả 1 con CÓ HẠI vào bẫy</button><button id="cInB" style="border-color:var(--good)">🐝 Thả 1 con CÓ LỢI vào bẫy</button>
+        <div class="btns" style="flex-wrap:nowrap"><button id="cAutoOn" style="flex:1">▶ Tự thả mỗi 3 giây</button><button id="cAutoOff" style="flex:1">■ Dừng tự thả</button></div>
+        <button id="cUvOn">Bật đèn UV</button><button id="cUvOff">Tắt đèn UV</button>
+        <button id="cFan">Chạy quạt hút 5 giây</button><button id="cRel">Mở cửa thả (kiểm tra)</button>
+        <button id="cBin">Xác nhận đã đổ khoang chứa</button>
+      </div>
+      <div class="note">Lệnh gửi qua topic <code>…/cmd</code>. Thực tế cần xác thực (xem báo cáo, mục bảo mật).</div>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>Lịch sử từ Cloud API (đăng nhập JWT, phân quyền RBAC) - tuỳ chọn</h2>
+    <form class="cfg" onsubmit="return false">
+      <div><label>URL API</label><input id="apiUrl" value="http://localhost:8081"></div>
+      <div><label>Tài khoản</label><input id="apiUser" value="viewer"></div>
+      <div><label>Mật khẩu</label><input id="apiPass" type="password" value="viewer123"></div>
+      <div class="btns"><button id="bApi">Đăng nhập & tải lịch sử</button><span id="apiMsg" class="note"></span></div>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Thử ảnh côn trùng thật (mô hình MobileNetV3 trên Cloud API)</h2>
+    <p class="note">Chọn ảnh chụp côn trùng; ảnh được gửi lên <code>/api/classify</code> (dùng tài khoản ở mục trên). Đây là đường đi thật của ảnh từ ESP32-CAM.
+      Máy chỉ <b>BẮT</b> khi nhận ra một loài sâu hại đã học với độ tin cậy đủ cao; còn lại đều <b>THẢ</b>.</p>
+    <form class="cfg" onsubmit="return false">
+      <div><label>Ảnh (JPEG/PNG, &lt; 512 KB)</label><input id="imgFile" type="file" accept="image/*" multiple></div>
+      <div><label>Ngưỡng bắt: <b id="thrVal">mặc định</b></label><input id="thrSl" type="range" min="0" max="95" step="5" value="0" style="width:220px">
+        <div class="note" style="margin-top:2px">0 = dùng ngưỡng của mô hình. Hạ ngưỡng thì bắt được nhiều sâu hơn nhưng dễ bắt nhầm côn trùng lạ.</div></div>
+      <div class="btns"><button id="bCls">Phân loại</button><span id="clsMsg" class="note"></span></div>
+    </form>
+    <div id="clsOut" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:10px"></div>
+  </section>
+</main>
+
+<script src="vendor/chart.umd.js"></script>
+<script src="vendor/mqtt.min.js"></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const BIN_CAP = 20;
+const FLAG = {UV:1, FAN:2, BIN:4, LOW:8, PS:16, DOOR:32, SENS:64, HEAT:128};
+const CLS = {0:["Có hại","h"], 1:["Có lợi","b"], 2:["Không chắc","u"]};
+const AL = {1:"Pin yếu - đã chuyển sang chế độ tiết kiệm (tắt UV)", 2:"Khoang chứa đã đầy - cần đổ khoang", 3:"Pin cạn - thiết bị vào deep sleep", 4:"Quá nhiệt - bẫy tạm dừng UV và quạt để bảo vệ pin",
+  5:"Sấy xong - đã diệt toàn bộ côn trùng trong khoang", 6:"Sấy không đạt nhiệt - kiểm tra tấm sưởi / nắp khoang", 7:"Khoang quá nóng - đã ngắt sưởi khẩn cấp"};
+const INFO_ALERT = new Set([5]);   // cảnh báo chỉ mang tính thông báo, không bật dải đỏ
+const HEAT = {0:["Nghỉ", "#5c6a62"], 1:["Đang nung", "#d35400"], 2:["Đang giữ nhiệt", "#c0392b"]};
+const MODE = {
+  0:["ĐÊM", "Bật UV dẫn dụ. Côn trùng có hại bị hút vào khoang, có lợi được thả."],
+  1:["NGÀY", "Tắt UV. Ong/bướm bay nhiều nên chỉ hút con có hại khi tin cậy ≥ 60%."],
+  2:["MƯA", "Tắt UV và quạt, bỏ qua cảm biến chuyển động (giọt mưa kích giả). Tạnh phải khô một lúc mới chạy lại."],
+  3:["NÓNG", "Tắt UV và quạt để giảm tải, bảo vệ pin. Đã gửi cảnh báo quá nhiệt."],
+  4:["LẠNH", "Côn trùng ít bay: tắt UV tiết kiệm pin, con nào vào vẫn được xử lý."]};
+
+// ------------------------------------------------------------ trạng thái
+let st, client = null, demoTimer = null, clockOffset = null, seen = new Set(), events = [], batSeries = [], envSeries = [], heatSeries = [];
+function resetState(){ st = {h:0,n:0,v:null,p:null,fl:0,r:null,rep:0,bin:0,bp:null,seq:-1,boot:null,md:null,tc:null,hu:null,lx:null,rn:null,ct:null,hs:0,al:null,kills:0,en:null,sg:0,intake:0,wt:0}; seen = new Set(); events = []; batSeries = []; envSeries = []; heatSeries = []; clockOffset = null; $("log").innerHTML = ""; $("alert").className = "alert"; render(); drawCharts(); }
+
+// Trình duyệt nhớ giá trị đã gõ lần trước. Đổi CFG_VER khi đổi giá trị mặc định để bỏ giá trị cũ đã nhớ (vd topic cũ .../smarttrap).
+const CFG_KEYS = ["broker","root","devid","tok","apiUrl","apiUser"], CFG_VER = "3";
+try {
+  if (localStorage.getItem("trap_cfgver") !== CFG_VER) { for (const k of CFG_KEYS) localStorage.removeItem("trap_"+k); localStorage.setItem("trap_cfgver", CFG_VER); }
+  for (const k of CFG_KEYS) { const v = localStorage.getItem("trap_"+k); if (v) $(k).value = v; }
+} catch(e){}
+function resetCfg(){ try { for (const k of CFG_KEYS) localStorage.removeItem("trap_"+k); } catch(e){} location.reload(); }
+function saveCfg(){ try { for (const k of CFG_KEYS) localStorage.setItem("trap_"+k, $(k).value); } catch(e){} }
+
+// ------------------------------------------------------------ xử lý gói tin (cùng một định dạng JSON với firmware)
+function wallTime(m){
+  if (m.t > 0) return m.t * 1000;
+  if (clockOffset !== null) return clockOffset + m.u * 1000;
+  return Date.now();
+}
+function ingest(m, kind){
+  if (!m || typeof m.s !== "number") return;
+  const key = (m.d||"") + ":" + (m.bo||0) + ":" + m.s;          // khử trùng lặp (broker gửi lại / gửi bù)
+  if (seen.has(key)) return; seen.add(key);
+  if (!m.bf && m.u !== undefined) clockOffset = Date.now() - m.u * 1000;
+  const ts = wallTime(m);
+  if (m.bo !== st.boot) { st.boot = m.bo; st.seq = -1; }
+  if (m.s >= st.seq) {
+    st.seq = m.s; st.h = m.h; st.n = m.n; st.v = m.v; st.p = m.p; st.fl = m.fl; st.r = m.r; st.bin = m.bn || 0;
+    if (m.bp !== undefined) st.bp = m.bp;
+    if (m.md !== undefined) {
+      if (st.md !== null && m.md !== st.md) addNote(ts, "Đổi chế độ: " + (MODE[st.md]||["?"])[0] + " → " + (MODE[m.md]||["?"])[0]);
+      st.md = m.md; st.tc = m.tc; st.hu = m.hu; st.lx = m.lx; st.rn = m.rn;
+    }
+    if (m.en !== undefined) { st.en = m.en; st.sg = m.sg; st.intake = m.in; st.wt = m.wt; }
+    if (m.ct !== undefined) {
+      if (m.hs !== st.hs && st.ct !== null) addNote(ts, "Sấy: " + (HEAT[st.hs]||["?"])[0] + " → " + (HEAT[m.hs]||["?"])[0] + " (khoang " + m.ct + "°C)");
+      st.ct = m.ct; st.hs = m.hs; st.al = m.al;
+    }
+  }
+  if (m.bf) st.rep++;
+  if (kind === "telemetry" || m.k === 0) { batSeries.push({t:ts, v:m.v}); if (m.tc !== undefined) envSeries.push({t:ts, tc:m.tc, lx:m.lx, rn:m.rn}); }
+  if (m.ct !== undefined) heatSeries.push({t:ts, ct:m.ct, on:(m.fl & 128) ? 1 : 0});
+  if (kind === "event" || m.k === 1) { events.push({t:ts, c:m.c}); addLog(ts, m); }
+  if (kind === "alert" || m.k === 2) { if (m.a === 5) st.kills++; if (!INFO_ALERT.has(m.a)) showAlert(m.a); addLog(ts, m); }
+  $("dev").innerHTML = '<i class="dot"></i><span>Thiết bị: ' + esc(m.d || "?") + '</span>'; $("dev").className = "chip on";
+  $("lastSeen").firstChild.textContent = "Cập nhật: " + new Date(ts).toLocaleTimeString("vi-VN");
+  render(); drawCharts();
+}
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function addLog(ts, m){
+  const tr = document.createElement("tr");
+  const cells = [new Date(ts).toLocaleTimeString("vi-VN")];
+  let res, act, note = m.bf ? "gửi bù" : "";
+  if (m.k === 2) { res = INFO_ALERT.has(m.a) ? '<span class="tag b">Sấy xong</span>' : '<span class="tag u">Cảnh báo</span>'; act = AL[m.a] || "Cảnh báo"; }
+  else { const c = CLS[m.c] || CLS[2]; res = '<span class="tag '+c[1]+'">'+c[0]+'</span>';
+    act = m.c === 0 ? "Bật quạt, hút vào khoang" : (m.c === 1 ? "Mở cửa, thả ra" : "Không chắc - thả ra, chờ xác minh cloud"); }
+  const conf = m.k === 2 ? "-" : esc(m.cf) + "%";
+  tr.innerHTML = "<td>"+cells[0]+"</td><td>"+res+"</td><td>"+conf+"</td><td>"+esc(act)+"</td><td>"+(note?'<span class="tag r">'+note+"</span>":"")+"</td>";
+  const body = $("log"); body.insertBefore(tr, body.firstChild); while (body.children.length > 80) body.removeChild(body.lastChild);
+}
+function addNote(ts, text){
+  const tr = document.createElement("tr");
+  tr.innerHTML = "<td>" + new Date(ts).toLocaleTimeString("vi-VN") + '</td><td><span class="tag r">Môi trường</span></td><td>-</td><td>' + esc(text) + "</td><td></td>";
+  const body = $("log"); body.insertBefore(tr, body.firstChild);
+}
+function showAlert(code){ const a = $("alert"); a.textContent = "⚠ " + (AL[code] || "Cảnh báo"); a.className = "alert show"; }
+
+function render(){
+  $("kH").textContent = st.h; $("kB").textContent = st.n; $("kRep").textContent = st.rep;
+  $("kV").textContent = st.v === null ? "-" : Number(st.v).toFixed(2); $("kP").textContent = st.p === null ? "-" : st.p;
+  const bar = $("barBat"); bar.style.width = (st.p || 0) + "%"; bar.style.background = (st.fl & FLAG.LOW) ? "var(--warn)" : "var(--accent)";
+  const binPct = st.bp !== null ? st.bp : Math.min(100, Math.round(100 * st.bin / BIN_CAP));
+  $("kBin").textContent = binPct; $("kBinU").textContent = "% đầy";
+  $("barBin").style.width = binPct + "%";
+  $("barBin").style.background = (st.fl & FLAG.BIN) ? "var(--bad)" : "var(--accent)";
+  $("kBinS").textContent = (st.fl & FLAG.BIN) ? "ĐẦY - cần đổ khoang" : (st.h + " con có hại đã hút (đo mức bằng siêu âm)");
+  if (st.md !== null && st.md !== undefined) {
+    const md = MODE[st.md] || ["?", ""];
+    $("modeBox").className = "mode m" + st.md; $("modeName").textContent = md[0];
+    $("modeDesc").textContent = md[1] + ((st.fl & FLAG.SENS) ? " (Cảm biến nhiệt độ lỗi.)" : "");
+    $("eT").textContent = (st.fl & FLAG.SENS) ? "lỗi" : Number(st.tc).toFixed(1); $("eH").textContent = st.hu;
+    $("eL").textContent = st.lx; $("eR").textContent = st.rn; $("barL").style.width = st.lx + "%"; $("barR").style.width = st.rn + "%";
+  }
+  if (st.ct !== null) {
+    const h = HEAT[st.hs] || HEAT[0];
+    $("heatBox").style.background = h[1]; $("heatName").textContent = h[0];
+    const why = st.md !== 1 ? "chờ trời nắng (chế độ NGÀY: bấm ☀ Ngày nắng)" : (st.p !== null && st.p < 50 ? "pin " + st.p + "% < 50%: kéo biến trở pin lên" : "chờ đủ 3 phút giữa 2 mẻ (hoặc bấm Sấy diệt ngay)");
+    $("heatDesc").textContent = st.hs === 0 ? (st.al > 0 ? st.al + " con có hại chờ sấy - " + why : "Khoang không còn côn trùng sống")
+      : (st.hs === 1 ? "Đang nung khoang lên 60°C (UV tắt, khoang đóng kín)" : "Giữ 58-62°C ở điểm nguội nhất cho đủ thời gian");
+    $("hT").textContent = Number(st.ct).toFixed(1); $("barHT").style.width = Math.max(0, Math.min(100, (st.ct - 20) / 60 * 100)) + "%";
+    $("hA").textContent = st.al; $("hN").textContent = st.kills;
+  }
+  for (const [id, f] of [["pUV",FLAG.UV],["pFan",FLAG.FAN],["pDoor",FLAG.DOOR],["pPS",FLAG.LOW]]) $(id).classList.toggle("act", !!(st.fl & f));
+  $("pIn").classList.toggle("act", !!st.intake);
+  if (st.en !== null) {
+    const SG = ["Mở - đang chờ", "Đang gom", "Đóng - phân loại", "Hút xuống khoang", "Thả ra", "Mở lại", "Đóng (mưa/sấy/đầy)"];
+    $("sgName").textContent = SG[st.sg] || "-"; $("sgEn").textContent = st.en; $("sgWt").textContent = st.wt;
+    const tot = st.h + st.n; $("sgRate").textContent = st.en ? Math.round(100 * st.h / st.en) + "% hút · " + Math.round(100 * (st.en - st.h) / st.en) + "% thả" : "-";
+  }
+  $("rssi").firstChild.textContent = "RSSI: " + (st.r ? st.r + " dBm" : "-");
+}
+
+// ------------------------------------------------------------ biểu đồ
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+let chE, chB, chEnv, chHeat;
+function initCharts(){
+  Chart.defaults.font.family = "system-ui,Segoe UI,Roboto,sans-serif"; Chart.defaults.color = css("--mute");
+  chE = new Chart($("chEvents"), {type:"bar", data:{labels:[], datasets:[
+      {label:"Có hại", data:[], backgroundColor:css("--harm"), stack:"a"},
+      {label:"Có lợi", data:[], backgroundColor:css("--good"), stack:"a"},
+      {label:"Không chắc", data:[], backgroundColor:css("--warn"), stack:"a"}]},
+    options:{responsive:true, maintainAspectRatio:false, animation:false, scales:{x:{stacked:true}, y:{stacked:true, beginAtZero:true, ticks:{precision:0}}}, plugins:{legend:{position:"bottom"}}}});
+  chB = new Chart($("chBat"), {type:"line", data:{labels:[], datasets:[{label:"Vbat", data:[], borderColor:css("--accent"), backgroundColor:"transparent", tension:.25, pointRadius:0}]},
+    options:{responsive:true, maintainAspectRatio:false, animation:false, scales:{y:{min:3.0, max:4.3}}, plugins:{legend:{display:false}}}});
+  chEnv = new Chart($("chEnv"), {type:"line", data:{labels:[], datasets:[
+      {label:"Nhiệt độ (°C)", data:[], borderColor:css("--harm"), backgroundColor:"transparent", tension:.25, pointRadius:0, yAxisID:"y"},
+      {label:"Ánh sáng (%)", data:[], borderColor:"#c98a10", backgroundColor:"transparent", tension:.25, pointRadius:0, yAxisID:"y1"},
+      {label:"Mưa (%)", data:[], borderColor:"#2f6f9f", backgroundColor:"transparent", tension:.25, pointRadius:0, yAxisID:"y1"}]},
+    options:{responsive:true, maintainAspectRatio:false, animation:false, plugins:{legend:{position:"bottom"}},
+      scales:{y:{position:"left", suggestedMin:10, suggestedMax:45, title:{display:true, text:"°C"}}, y1:{position:"right", min:0, max:100, grid:{drawOnChartArea:false}, title:{display:true, text:"%"}}}}});
+  chHeat = new Chart($("chHeat"), {type:"line", data:{labels:[], datasets:[
+      {label:"Nhiệt độ khoang (°C)", data:[], borderColor:css("--harm"), backgroundColor:"transparent", tension:.2, pointRadius:0},
+      {label:"Ngưỡng diệt 60°C", data:[], borderColor:css("--mute"), borderDash:[5,4], backgroundColor:"transparent", pointRadius:0}]},
+    options:{responsive:true, maintainAspectRatio:false, animation:false, plugins:{legend:{position:"bottom"}}, scales:{y:{suggestedMin:20, suggestedMax:75, title:{display:true, text:"°C"}}}}});
+}
+function drawCharts(){
+  if (!chE || !chB) return;
+  const bs = Number($("bucket").value) * 1000, now = Date.now(), N = 24;
+  const end = Math.floor(now / bs) * bs, labels = [], d = [[],[],[]];
+  for (let i = N - 1; i >= 0; i--) { const t0 = end - i * bs; labels.push(new Date(t0).toLocaleTimeString("vi-VN", {hour:"2-digit", minute:"2-digit", second:bs<60000?"2-digit":undefined}));
+    for (let c = 0; c < 3; c++) d[c].push(events.filter(e => e.c === c && e.t >= t0 && e.t < t0 + bs).length); }
+  chE.data.labels = labels; for (let c = 0; c < 3; c++) chE.data.datasets[c].data = d[c]; chE.update();
+  const pts = batSeries.slice(-60); chB.data.labels = pts.map(p => new Date(p.t).toLocaleTimeString("vi-VN")); chB.data.datasets[0].data = pts.map(p => p.v); chB.update();
+  if (chEnv) { const e = envSeries.slice(-60); chEnv.data.labels = e.map(p => new Date(p.t).toLocaleTimeString("vi-VN"));
+    chEnv.data.datasets[0].data = e.map(p => p.tc); chEnv.data.datasets[1].data = e.map(p => p.lx); chEnv.data.datasets[2].data = e.map(p => p.rn); chEnv.update(); }
+  if (chHeat) { const h = heatSeries.slice(-90); chHeat.data.labels = h.map(p => new Date(p.t).toLocaleTimeString("vi-VN"));
+    chHeat.data.datasets[0].data = h.map(p => p.ct); chHeat.data.datasets[1].data = h.map(() => 60); chHeat.update(); }
+}
+
+// ------------------------------------------------------------ MQTT
+function setLink(cls, text){ $("link").className = "chip " + cls; $("link").lastChild.textContent = text; }
+function base(){ return $("root").value.replace(/\/+$/,"") + "/" + $("devid").value; }
+function connect(){
+  stopDemo(); saveCfg(); resetState(); if (client) client.end(true);
+  setLink("warn", "Đang kết nối…");
+  client = mqtt.connect($("broker").value, {clean:true, reconnectPeriod:3000, connectTimeout:8000, clientId:"dash-" + Math.random().toString(16).slice(2,10)});
+  client.on("connect", () => { setLink("on", "MQTT đã kết nối"); client.subscribe([base()+"/telemetry", base()+"/event", base()+"/alert", base()+"/status", base()+"/test"]); });
+  client.on("reconnect", () => setLink("warn", "Đang kết nối lại…"));
+  client.on("offline", () => setLink("off", "Mất kết nối broker"));
+  client.on("error", e => setLink("off", "Lỗi: " + e.message));
+  client.on("message", (topic, buf) => {
+    let m; try { m = JSON.parse(buf.toString()); } catch(e){ return; }
+    const kind = topic.split("/").pop();
+    if (kind === "status") { $("dev").className = "chip " + (m.online ? "on" : "off"); $("dev").lastChild.textContent = "Thiết bị: " + $("devid").value + (m.online ? " (online)" : " (offline)"); return; }
+    if (kind === "test") { if (m.i !== undefined) addTrialRow(m); else showTrial(m); return; }
+    ingest(m, kind);
+  });
+}
+const TCLS = ["Có hại", "Có lợi", "Không chắc"];
+function addTrialRow(m){
+  const body = $("tDet"); if (m.i === 1 || body.firstChild && body.firstChild.firstChild && body.firstChild.firstChild.colSpan === 7) body.innerHTML = "";
+  const n = v => Number(v) || 0, truth = n(m.t) ? 1 : 0, c = n(m.c);
+  const wrong = truth ? c === 0 : c === 1, uncertain = c === 2;
+  const tr = document.createElement("tr");
+  const res = wrong ? '<span class="tag h">SAI</span>' : (uncertain ? '<span class="tag u">Không chắc - thả ra</span>' : '<span class="tag b">Đúng</span>');
+  tr.innerHTML = "<td>" + n(m.i) + "</td><td>" + (truth ? "Có lợi" : "Có hại") + "</td><td>" + n(m.sz).toFixed(1) + " mm</td>" +
+    '<td><span style="display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:middle;margin-right:6px;background:rgb(' + n(m.r) + "," + n(m.g) + "," + n(m.bl) + ')"></span>' + n(m.r) + "," + n(m.g) + "," + n(m.bl) + "</td>" +
+    "<td>" + (TCLS[c] || "?") + "</td><td>" + n(m.cf) + "%</td><td>" + res + "</td>";
+  body.appendChild(tr);
+}
+function showTrial(m, demo){
+  const n = v => Number(v) || 0, pct = (a, b) => b ? Math.round(100 * a / b) + "%" : "-";
+  const h = n(m.h), b = n(m.b);
+  $("tRes").innerHTML = "<tr><td>Có hại (" + h + ")</td><td>" + n(m.hh) + "</td><td>" + n(m.hb) + "</td><td>" + n(m.hu) + "</td></tr>" +
+                        "<tr><td>Có lợi (" + b + ")</td><td>" + n(m.bh) + "</td><td>" + n(m.bb) + "</td><td>" + n(m.bu) + "</td></tr>";
+  $("tSum").textContent = (demo ? "[DEMO] " : "") + "Bắt đúng sâu hại: " + pct(n(m.hh), h) + " · Thả đúng côn trùng có lợi (kể cả không chắc): " + pct(n(m.bb) + n(m.bu), b) +
+                          " · Bắt nhầm côn trùng có lợi: " + n(m.bh) + "/" + b + " (" + pct(n(m.bh), b) + ")";
+}
+function demoTrialRows(h, b){
+  const body = $("tDet"); body.innerHTML = ""; const tot = h + b; let sb = 0;
+  for (let k = 0; k < Math.min(40, tot); k++) { const ben = Math.floor((k + 1) * b / tot) !== Math.floor(k * b / tot) ? 1 : 0; sb += ben;
+    const x = Math.random(), c = ben ? (x < 0.916 ? 1 : 2) : (x < 0.935 ? 0 : x < 0.939 ? 1 : 2);
+    addTrialRow({i:k+1, t:ben, sz: ben ? 9 + Math.random()*9 : 2 + Math.random()*5, r: ben ? 200 + Math.random()*55|0 : 60 + Math.random()*50|0, g: ben ? 140 + Math.random()*60|0 : 55 + Math.random()*50|0, bl: ben ? 20 + Math.random()*50|0 : 50 + Math.random()*50|0, c, cf: 55 + Math.random()*40|0}); }
+}
+function demoTrial(h, b){
+  demoTrialRows(h, b);  // xấp xỉ tỉ lệ đo được của bộ phân loại thật
+  const roll = (n, p) => { const r = [0,0,0]; for (let i = 0; i < n; i++) { const x = Math.random(); r[x < p[0] ? 0 : x < p[0] + p[1] ? 1 : 2]++; } return r; };
+  const a = roll(h, [0.935, 0.004]), c = roll(b, [0, 0.916]);
+  showTrial({h, b, hh:a[0], hb:a[1], hu:a[2], bh:c[0], bb:c[1], bu:c[2]}, true);
+}
+function cmd(obj){
+  if (demoTimer) { if (obj.cmd === "test") demoTrial(obj.h, obj.b); else demoCmd(obj); return; }
+  if (!client || !client.connected) { alert("Chưa kết nối MQTT."); return; }
+  const tok = $("tok").value; if (tok) obj.tok = tok;
+  client.publish(base() + "/cmd", JSON.stringify(obj), {qos:1});
+}
+
+// ------------------------------------------------------------ Demo (mô phỏng firmware, cùng định dạng gói tin)
+let D;
+function startDemo(){
+  stopDemo(); if (client) { client.end(true); client = null; } resetState(); saveCfg();
+  setLink("warn", "Chế độ DEMO (dữ liệu giả)");
+  D = {seq:0, up:0, h:0, n:0, bin:0, bp:0, v:4.05, uv:true, fan:0, door:0, offline:false, queue:[], wx:"night", md:0, dry:0,
+       env:{tc:27, hu:85, lx:8, rn:0}, skipped:0, ct:29, hs:0, alive:0, held:0, warm:0, lastKill:-9999, auto:true, force:false};
+  setWx("night");
+  $("dev").className = "chip on"; $("dev").lastChild.textContent = "Thiết bị: demo";
+  demoTimer = setInterval(demoTick, 1000);
+}
+function stopDemo(){ if (demoTimer) { clearInterval(demoTimer); demoTimer = null; } if (D && D.autoT) { clearInterval(D.autoT); D.autoT = null; } }
+// Cùng luật với firmware (trap_core policyFor): [UV, xử lý côn trùng, quạt, tin cậy tối thiểu để hút], và mật độ côn trùng bay vào mỗi giây
+const POLICY = {0:[1,1,1,0], 1:[0,1,1,60], 2:[0,0,0,0], 3:[0,0,0,0], 4:[0,1,1,0]};
+const WX = {  // thời tiết mẫu: môi trường đích + xác suất côn trùng bay vào mỗi giây + tỉ lệ có lợi
+  night:{tc:27, hu:85, lx:8,  rn:0,  rate:0.35, ben:0.15},
+  day:  {tc:33, hu:62, lx:85, rn:0,  rate:0.12, ben:0.55},
+  rain: {tc:25, hu:97, lx:20, rn:80, rate:0.10, ben:0.3},     // ở chế độ mưa kích PIR là giọt mưa -> bị bỏ qua
+  hot:  {tc:42, hu:40, lx:95, rn:0,  rate:0.05, ben:0.4},
+  cold: {tc:13, hu:80, lx:6,  rn:0,  rate:0.05, ben:0.15}};
+function demoMode(){        // trễ + ưu tiên giống EnvState trong firmware: MƯA > NÓNG > LẠNH > ĐÊM/NGÀY
+  const e = D.env;
+  if (e.rn >= 60) { D.rain = true; D.dry = 0; } else if (e.rn <= 40 && D.rain && ++D.dry >= 8) D.rain = false;
+  if (!D.hot && e.tc >= 40) D.hot = true; else if (D.hot && e.tc <= 37) D.hot = false;
+  if (!D.cold && e.tc <= 15) D.cold = true; else if (D.cold && e.tc >= 17) D.cold = false;
+  if (!D.dark && e.lx < 30) D.dark = true; else if (D.dark && e.lx > 45) D.dark = false;
+  return D.rain ? 2 : D.hot ? 3 : D.cold ? 4 : D.dark ? 0 : 1;
+}
+function setWx(k){
+  if (!D) return; D.wx = k;
+  document.querySelectorAll("#wxBox button[data-wx]").forEach(b => b.classList.toggle("act", b.dataset.wx === k));
+}
+function wxSliders(w){ $("sLx").value = w.lx; $("sRn").value = w.rn; $("sTc").value = w.tc; showSliders(); }
+function showSliders(){ $("vLx").textContent = $("sLx").value + "%"; $("vRn").textContent = $("sRn").value + "%"; $("vTc").textContent = $("sTc").value + "°C"; }
+// Gửi thời tiết: DEMO -> đổi môi trường giả; đang kết nối MQTT -> lệnh sim_env xuống firmware (ghi đè cảm biến trên Wokwi)
+function applyWx(w, key){
+  if (demoTimer) { WX.custom = {tc:w.tc, hu:w.hu, lx:w.lx, rn:w.rn, rate:w.rn >= 60 ? 0.1 : (w.lx < 30 ? 0.35 : 0.12), ben:w.lx < 30 ? 0.15 : 0.5}; setWx(key || "custom"); }
+  else if (client && client.connected) { cmd({cmd:"sim_env", lx:+w.lx, rn:+w.rn, tc:+w.tc, hu:+w.hu});
+    document.querySelectorAll("#wxBox button[data-wx]").forEach(b => b.classList.toggle("act", b.dataset.wx === key));
+    $("wxNote").textContent = "Đã gửi xuống bẫy: ánh sáng " + w.lx + "%, mưa " + w.rn + "%, " + w.tc + "°C. Chế độ đổi sau khoảng 1-2 giây (mưa vừa tạnh thì chờ 30 giây)."; }
+  else { $("wxNote").textContent = "Chưa kết nối: bấm \"Kết nối MQTT\" (khi Wokwi đang chạy) hoặc \"Chạy demo\" trước."; }
+}
+function demoFlags(){ const pol = POLICY[D.md]; const full = D.bp >= 85;
+  return (D.uv && pol[0] && !full && !(D.v < 3.55) && !(D.door > 0) && !D.hs ? 1 : 0) | (D.fan > 0 || D.hs ? 2 : 0) | (full ? 4 : 0) | (D.v < 3.55 ? 8 : 0) | (D.door > 0 ? 32 : 0) | (D.hs ? 128 : 0); }
+// Sấy theo mẻ - cùng luật với Sterilizer trong firmware (demo: giữ 20 s, tối thiểu 3 phút giữa hai mẻ)
+function demoHeat(){
+  const soc = Math.round(Math.max(0, Math.min(100, (D.v-3.0)/1.2*100)));
+  const amb = D.env.tc + (D.md === 1 ? 8 : 0);
+  if (!D.hs) {
+    const due = D.up - D.lastKill >= 180;
+    if (D.alive > 0 && soc >= 50 && ((D.auto && D.md === 1 && due) || D.force)) { D.hs = 1; D.warm = 0; D.held = 0; demoSend(demoRec(0, 2, 0, 0)); }
+    else if (D.force) D.force = false;
+  } else {
+    if ((D.md !== 1 && !D.force) || soc < 35) { D.hs = 0; D.force = false; demoSend(demoRec(0, 2, 0, 0)); }
+    else if (D.hs === 1) { D.warm++; if (D.ct >= 60) D.hs = 2; else if (D.warm > 120) { D.hs = 0; D.force = false; demoSend(demoRec(2, 2, 0, 6)); } }
+    else { if (D.ct >= 58) D.held++; if (D.held >= 20) { D.hs = 0; D.force = false; D.lastKill = D.up; demoSend(demoRec(2, 0, 100, 5)); D.alive = 0; demoSend(demoRec(0, 2, 0, 0)); } }
+  }
+  const on = D.hs === 1 || (D.hs === 2 && (D.ct < 60 || (D.ct <= 62 && D.heatOn)));
+  D.heatOn = on;
+  D.ct += (on ? 1.6 : 0) - (D.ct - amb) / 25;
+}
+function demoRec(k, c, cf, a){ const e = D.env; return {d:"demo", s:++D.seq, t:0, u:D.up, k, c, cf, a, h:D.h, n:D.n, bn:Math.min(255, D.bin), v:+D.v.toFixed(2), bo:1,
+  p:Math.round(Math.max(0, Math.min(100, (D.v-3.0)/1.2*100))), fl:demoFlags(), r:-60 + Math.round(Math.random()*8), dr:0, bf:0,
+  tc:+e.tc.toFixed(1), hu:Math.round(e.hu), lx:Math.round(e.lx), rn:Math.round(e.rn), md:D.md, bp:Math.round(D.bp),
+  ct:+D.ct.toFixed(1), hs:D.hs, al:D.alive, en:D.en || 0, sg:D.hs || !POLICY[D.md][1] ? 6 : (D.door > 0 ? 4 : (D.fan > 0 ? 3 : 0)),
+  in:(D.hs || !POLICY[D.md][1]) ? 0 : (D.md === 0 ? 1 : ((D.up % 40) < 20 && D.v > 3.75 ? 1 : 0)), wt:0}; }
+function demoSend(rec){ if (D.offline) { D.queue.push(rec); return; } ingest(rec, ["telemetry","event","alert"][rec.k]); }
+function demoTick(){
+  D.up++; D.v = Math.max(3.1, D.v - 0.0006); if (D.fan > 0) D.fan--; if (D.door > 0) D.door--;
+  // môi trường trôi dần về thời tiết đã chọn (giống kéo thanh trượt trên Wokwi)
+  const tgt = WX[D.wx]; for (const k of ["tc","hu","lx","rn"]) D.env[k] += (tgt[k] - D.env[k]) * 0.35 + (Math.random() - 0.5) * (k === "tc" ? 0.2 : 1);
+  D.env.lx = Math.max(0, Math.min(100, D.env.lx)); D.env.rn = Math.max(0, Math.min(100, D.env.rn)); D.env.hu = Math.max(0, Math.min(100, D.env.hu));
+  const md = demoMode(); const changed = md !== D.md; D.md = md; const pol = POLICY[md];
+  if (!pol[2]) D.fan = 0;
+  const hsBefore = D.hs; demoHeat();
+  if (D.up % 10 === 0 || changed || (D.hs && D.up % 3 === 0)) demoSend(demoRec(0, 2, 0, 0));
+  if (!D.offline && D.queue.length) { for (let i = 0; i < 3 && D.queue.length; i++) { const r = D.queue.shift(); r.bf = 1; ingest(r, ["telemetry","event","alert"][r.k]); } }
+  // UV ban đêm dụ côn trùng tới nhiều hơn hẳn
+  const rate = tgt.rate * (pol[0] && D.uv ? 1 : 0.4);
+  if (Math.random() < rate && D.bp < 85) {
+    if (!pol[1] || D.hs) { D.skipped++; }                              // mưa/nóng/đang sấy: bỏ qua kích PIR
+    else {
+      D.en = (D.en || 0) + 1;
+      const ben = Math.random() < tgt.ben, unc = Math.random() < 0.07, cf = 40 + Math.floor(Math.random()*60);
+      if (unc) { demoSend(demoRec(1, 2, 20 + Math.floor(Math.random()*15), 0)); D.door = 3; }
+      else if (ben) { D.n++; D.door = 3; demoSend(demoRec(1, 1, 60 + Math.floor(Math.random()*40), 0)); }
+      else if (cf < pol[3]) { D.door = 3; demoSend(demoRec(1, 2, cf, 0)); }   // ban ngày chưa đủ chắc -> thả
+      else { D.h++; D.bin++; D.alive++; D.bp = Math.min(100, D.bp + 1.6); D.fan = 5; demoSend(demoRec(1, 0, cf, 0));
+             if (D.bp >= 85) demoSend(demoRec(2, 2, 100, 2)); }
+    }
+  }
+  if (changed && md === 3) demoSend(demoRec(2, 2, 0, 4));
+  if (D.v < 3.55 && !D.lowSent) { D.lowSent = true; demoSend(demoRec(2, 2, 0, 1)); }
+}
+function demoInsect(ben){        // giống handleInsect(forced) trong firmware
+  const pol = POLICY[D.md];
+  if (!pol[1] || D.hs) { D.skipped++; addNote(Date.now(), "Cửa vào buồng chờ đang đóng: " + (D.hs ? "khoang đang sấy" : "chế độ " + MODE[D.md][0])); return; }
+  if (D.bp >= 85) { addNote(Date.now(), "Khoang đầy - không hút thêm"); return; }
+  D.en = (D.en || 0) + 1;
+  const cf = ben ? 60 + Math.floor(Math.random()*40) : 45 + Math.floor(Math.random()*55);
+  if (ben) { D.n++; D.door = 3; demoSend(demoRec(1, 1, cf, 0)); }
+  else if (cf < pol[3]) { D.door = 3; demoSend(demoRec(1, 2, cf, 0)); }
+  else { D.h++; D.bin++; D.alive++; D.bp = Math.min(100, D.bp + 1.6); D.fan = 5; demoSend(demoRec(1, 0, cf, 0)); }
+}
+function demoCmd(o){
+  if (o.cmd === "uv") D.uv = !!o.v; else if (o.cmd === "fan") D.fan = 5; else if (o.cmd === "release") D.door = 3;
+  else if (o.cmd === "empty_bin") { D.bin = 0; D.bp = 0; D.alive = 0; st.fl &= ~FLAG.BIN; $("alert").className = "alert"; }
+  else if (o.cmd === "insect") { demoInsect(o.b ? 1 : 0); return; }
+  else if (o.cmd === "auto_insect") { if (D.autoT) clearInterval(D.autoT); D.autoT = o.ms > 0 ? setInterval(() => demoInsect(Math.random() < 0.3 ? 1 : 0), o.ms) : null; return; }
+  else if (o.cmd === "sterilize") D.force = true; else if (o.cmd === "heat_auto") D.auto = !!o.v;
+  demoSend(demoRec(0, 2, 0, 0));
+}
+window.demoToggleOffline = () => { if (!D) return; D.offline = !D.offline; setLink(D.offline ? "off" : "warn", D.offline ? "DEMO - đang mất mạng (đệm dữ liệu)" : "Chế độ DEMO - đang gửi bù"); };
+
+// ------------------------------------------------------------ Cloud API (JWT)
+async function loadHistory(){
+  const base = $("apiUrl").value.replace(/\/+$/,""), msg = $("apiMsg"); saveCfg(); msg.textContent = "Đang đăng nhập…";
+  try {
+    const r = await fetch(base + "/auth/login", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({username:$("apiUser").value, password:$("apiPass").value})});
+    if (!r.ok) throw new Error("đăng nhập thất bại (" + r.status + ")");
+    const {access_token, role} = await r.json();
+    const ev = await fetch(base + "/api/events?device_id=" + encodeURIComponent($("devid").value) + "&limit=500", {headers:{Authorization:"Bearer " + access_token}});
+    if (!ev.ok) throw new Error("tải sự kiện thất bại (" + ev.status + ")");
+    const rows = await ev.json(); rows.reverse().forEach(m => ingest(m, "event"));
+    msg.textContent = "Đã đăng nhập với vai trò " + role + ", nạp " + rows.length + " sự kiện.";
+  } catch(e) { msg.textContent = "Lỗi: " + e.message; }
+}
+
+// ------------------------------------------------------------ Phân loại ảnh thật qua Cloud API
+let apiToken = null, apiTokenAt = 0;
+async function getToken(base){
+  if (apiToken && Date.now() - apiTokenAt < 10 * 60 * 1000) return apiToken;
+  const r = await fetch(base + "/auth/login", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({username:$("apiUser").value, password:$("apiPass").value})});
+  if (!r.ok) throw new Error("đăng nhập thất bại (" + r.status + ")");
+  apiToken = (await r.json()).access_token; apiTokenAt = Date.now(); return apiToken;
+}
+async function classifyImages(){
+  const base = $("apiUrl").value.replace(/\/+$/,""), files = [...$("imgFile").files], out = $("clsOut"), msg = $("clsMsg");
+  if (!files.length) { msg.textContent = "Chưa chọn ảnh."; return; }
+  out.innerHTML = ""; msg.textContent = "Đang gửi " + files.length + " ảnh…";
+  try {
+    const t = await getToken(base); let trap = 0;
+    for (const f of files.slice(0, 24)) {
+      const tv = +$("thrSl").value, q = tv ? "?threshold=" + (tv / 100) : "";
+      const r = await fetch(base + "/api/classify" + q, {method:"POST", headers:{Authorization:"Bearer " + t, "Content-Type": f.type || "image/jpeg"}, body: f});
+      const card = document.createElement("div"); card.style.cssText = "width:170px;font-size:12px";
+      const img = document.createElement("img"); img.src = URL.createObjectURL(f); img.style.cssText = "width:170px;height:170px;object-fit:cover;border-radius:6px";
+      const cap = document.createElement("div");
+      if (!r.ok) { cap.textContent = "Lỗi " + r.status + ": " + ((await r.json().catch(()=>({}))).detail || ""); }
+      else {
+        const j = await r.json(); if (j.decision === "trap") trap++;
+        const pc = x => Math.round(x * 100) + "%", esc = x => String(x).replace(/</g,"&lt;");
+        cap.innerHTML = '<b style="color:' + (j.decision === "trap" ? "#c0392b" : "#1e8449") + '">' + (j.decision === "trap" ? "BẮT" : "THẢ") + "</b> - " +
+          (j.species === "khong ro" ? "chưa chắc" : esc(j.species)) + " (tin cậy " + pc(j.confidence ?? j.prob) + ", ngưỡng " + pc(j.threshold) + ")" +
+          (j.group ? '<br>Nhóm: <b>' + esc(j.group) + "</b> " + pc(j.group_prob) : "") +
+          '<br><span style="color:var(--mute)">Đoán: ' + j.top.map(x => esc(x.species) + " " + pc(x.prob)).join(", ") + "</span>";
+        cap.title = j.top.map(x => x.species + " " + Math.round(x.prob * 100) + "%").join("\n");
+      }
+      card.append(img, cap); out.append(card);
+    }
+    msg.textContent = "Xong: " + trap + " ảnh BẮT, " + (Math.min(files.length, 24) - trap) + " ảnh THẢ.";
+  } catch(e) { msg.textContent = "Lỗi: " + e.message; }
+}
+
+// ------------------------------------------------------------ nối sự kiện giao diện
+$("bConnect").onclick = connect; $("bReset").onclick = resetCfg; $("bDemo").onclick = startDemo; $("bApi").onclick = loadHistory; document.querySelectorAll("#wxBox button[data-wx]").forEach(b => b.onclick = () => { const k = b.dataset.wx, w = WX[k]; wxSliders(w); applyWx(w, k); });
+["sLx","sRn","sTc"].forEach(id => $(id).oninput = showSliders);
+$("thrSl").oninput = () => { const v = +$("thrSl").value; $("thrVal").textContent = v ? v + "%" : "mặc định"; };
+$("bWxApply").onclick = () => applyWx({lx:+$("sLx").value, rn:+$("sRn").value, tc:+$("sTc").value, hu:+$("sRn").value >= 60 ? 95 : 70}, null);
+$("bWxReal").onclick = () => { if (client && client.connected) { cmd({cmd:"sim_env_off"}); $("wxNote").textContent = "Bẫy quay về đọc cảm biến thật trên mạch Wokwi."; document.querySelectorAll("#wxBox button[data-wx]").forEach(b => b.classList.remove("act")); }
+  else if (demoTimer) setWx("night"); }; $("bCls").onclick = classifyImages; $("bucket").onchange = drawCharts;
+$("cUvOn").onclick = () => cmd({cmd:"uv", v:1}); $("cUvOff").onclick = () => cmd({cmd:"uv", v:0});
+$("cFan").onclick = () => cmd({cmd:"fan"}); $("cRel").onclick = () => cmd({cmd:"release"}); $("cBin").onclick = () => cmd({cmd:"empty_bin"});
+$("cAutoOn").onclick = () => cmd({cmd:"auto_insect", ms:3000}); $("cAutoOff").onclick = () => cmd({cmd:"auto_insect", ms:0});
+$("cInH").onclick = () => cmd({cmd:"insect", b:0}); $("cInB").onclick = () => cmd({cmd:"insect", b:1});
+$("cHeat").onclick = () => cmd({cmd:"sterilize"}); $("cHeatAutoOn").onclick = () => cmd({cmd:"heat_auto", v:1}); $("cHeatAutoOff").onclick = () => cmd({cmd:"heat_auto", v:0});
+$("cTest").onclick = () => { $("tDet").innerHTML = '<tr><td colspan="7" class="note">Đang chờ thiết bị…</td></tr>'; const h = Math.max(0, Math.min(2000, +$("tH").value || 0)), b = Math.max(0, Math.min(2000, +$("tB").value || 0)); cmd({cmd:"test", h, b}); };
+resetState(); initCharts(); drawCharts(); setInterval(drawCharts, 5000);
+{ const q = new URLSearchParams(location.search); if (q.get("demo") === "1") { startDemo(); { const k = q.get("wx"); if (WX[k]) { setWx(k); wxSliders(WX[k]); } } } }   // vd: index.html?demo=1&wx=rain
+</script>
+</body>
+</html>

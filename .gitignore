@@ -1,0 +1,6 @@
+.pio/
+__pycache__/
+*.db
+.pytest_cache/
+firmware/test/test_core
+firmware/test/sim_host

@@ -1,0 +1,54 @@
+CHẠY TRÊN WOKWI.COM (không cần cài gì, không cần PlatformIO)
+
+1. Vào https://wokwi.com -> New Project -> ESP32 (loại "ESP32", Arduino).
+2. Ở khung code, thay nội dung tab "sketch.ino" bằng nội dung file sketch.ino trong thư mục này.
+3. Bấm mũi tên tab -> "New file", tạo lần lượt 3 file tên đúng như sau rồi dán nội dung:
+      trap_core.h   trap_core.cpp   config.h
+4. Mở tab "diagram.json", xoá hết, dán nội dung file diagram.json.
+5. Mở tab "Library Manager" (hoặc file libraries.txt), thêm 5 thư viện: PubSubClient, ESP32Servo, Adafruit SSD1306, Adafruit GFX Library, DHT sensor library for ESPx.
+6. Bấm nút xanh Start. Chờ Serial Monitor hiện "MQTT OK".
+7. Mở dashboard/index.html trong trình duyệt -> "Kết nối MQTT".
+   (Nên đổi TOPIC_ROOT trong config.h và ô "Topic gốc" trên dashboard thành tên riêng của nhóm.)
+8. Thử: bấm cảm biến PIR; gạt công tắc để đổi muỗi/ong; nút vàng = mất mạng, bấm lại = đồng bộ; xoay biến trở = pin.
+
+Nếu báo lỗi tên chân/linh kiện trong diagram.json: xoá phần tử bị báo lỗi và kéo linh kiện đó từ menu "+" rồi nối lại theo bảng GPIO trong báo cáo (PIR D13, relay UV D26, relay quạt D27, servo D18, biến trở D34, công tắc D14, nút D32/D33).
+Nếu relay bật/tắt ngược: đổi RELAY_ON_LEVEL trong config.h sang LOW.
+
+THỬ "THẢ CÔN TRÙNG": trong Serial Monitor gõ  test 20 10  rồi Enter (20 có hại, 10 có lợi) -> in bảng kết quả phân loại.
+
+THIẾT BỊ MỚI TRÊN SƠ ĐỒ: màn hình OLED (hiện trạng thái), còi (kêu khi bắt/cảnh báo), cảm biến ánh sáng LDR.
+ - Cần thêm 2 thư viện: Adafruit SSD1306 và Adafruit GFX Library (file libraries.txt đã liệt kê; trên wokwi.com: tab Library Manager -> "+" -> tìm tên và thêm).
+ - Dán lại cả diagram.json mới (tab diagram.json).
+ - Nếu thấy ngược (kéo LDR sáng mà màn hình báo DEM) thì đổi LDR_DARK_IS_LOW trong config.h.
+
+THỬ THỜI TIẾT (ngày/đêm, mưa/nắng, nóng/lạnh) - chỉnh trực tiếp trên mạch Wokwi trong lúc chạy:
+  Bấm vào linh kiện để hiện thanh chỉnh:
+  - LDR (cảm biến ánh sáng): kéo lux. Khoảng >= 100 lux = NGÀY, <= 20 lux = ĐÊM (giữa hai mức giữ nguyên chế độ cũ).
+  - Biến trở "mưa" (biến trở thứ hai, nối chân VN/GPIO39): xoay quá 60% = MƯA, về dưới 40% và giữ 30 giây = tạnh.
+  - DHT22: kéo nhiệt độ. >= 40°C = NÓNG, <= 15°C = LẠNH.
+  - HC-SR04 (cảm biến siêu âm trên nắp khoang): kéo khoảng cách. 20 cm = khoang rỗng, <= 6 cm = ĐẦY.
+  Dòng cuối màn hình OLED hiện chế độ hiện tại: DEM / NGAY / MUA / NONG / LANH. Gõ  env  trong Serial Monitor để xem chi tiết.
+
+  Bẫy hoạt động thế nào ở từng chế độ:
+  ĐÊM  : bật UV dẫn dụ, côn trùng có hại bị hút vào khoang, có lợi được thả.
+  NGÀY : tắt UV (vô ích dưới nắng). Ong/bướm bay nhiều nên chỉ hút con có hại khi tin cậy >= 60%, còn lại thả.
+  MƯA  : tắt UV và quạt, bỏ qua cảm biến PIR (giọt mưa gây kích giả), giữ cửa đóng. Tạnh phải khô 30 giây mới chạy lại.
+  NÓNG : tắt UV và quạt để giảm tải, bảo vệ pin; gửi cảnh báo quá nhiệt.
+  LẠNH : côn trùng ít bay -> tắt UV tiết kiệm pin, nhưng con nào vào vẫn được xử lý.
+  Mỗi lần đổi chế độ, bẫy gửi ngay một gói telemetry lên dashboard.
+
+SẤY DIỆT CÔN TRÙNG (đèn cam "Say" trên mạch = tấm sưởi):
+  - Ban đêm bắt vài con có hại (bấm PIR, công tắc camera = muỗi/ruồi).
+  - Kéo LDR lên sáng (>= 100 lux) -> chế độ NGÀY -> bẫy tự sấy: đèn cam sáng, màn hình hiện "SAY 45C nung" rồi "SAY 60C giu".
+    Sau 20 giây giữ nhiệt (demo) -> "say xong", số con chưa diệt về 0. Mẻ sau phải cách ít nhất 3 phút (thực tế 20 giờ).
+  - Đang sấy mà xoay biến trở mưa lên -> huỷ sấy ngay.
+  - Pin yếu (xoay biến trở pin xuống) -> không sấy.
+  - Sấy ngay bất cứ lúc nào: gõ  say  trong Serial Monitor, hoặc nút "Sấy diệt ngay" trên dashboard.
+  - Mặc định khoang dùng mô hình nhiệt ảo. Muốn tự kéo nhiệt độ: đặt CHAMBER_SIM_MODEL 0 trong config.h và kéo thanh nhiệt độ của cảm biến NTC.
+
+BUỒNG CHỜ HAI CỬA (cách bẫy bắt côn trùng):
+  - LED xanh ngọc "Hut nhe" = quạt hút nhẹ ở phễu: ban đêm sáng liên tục, ban ngày sáng 20 s / tắt 20 s (khi pin >= 60%).
+  - Servo thứ hai (GPIO23) = cửa VÀO buồng chờ; servo cũ (GPIO18) = cửa THẢ.
+  - Mỗi lần bấm PIR / nút thả trên dashboard / tự thả = 1 con bay vào buồng. Bẫy gom 0,8 s rồi đóng cửa vào,
+    phân loại cả đợt: toàn con có hại thì LED "Quat" (quạt mạnh) sáng 1,5 s hút xuống khoang; có con có lợi thì mở cửa thả cả đợt.
+  - Con đến lúc cửa vào đang đóng sẽ "chờ ngoài" và vào ở đợt sau. Màn hình: B:mo / B:gom2 / B:dong / B:hut / B:tha.

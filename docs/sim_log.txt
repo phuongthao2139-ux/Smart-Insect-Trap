@@ -1,0 +1,246 @@
+[    0.0] ENV    che do DEM (anh sang 10%, mua 0%, 29.0C, am 78%) -> UV BAT, bat con trung CO
+[    0.0] BOOT   TU THA CON TRUNG moi 3000 ms (tat: go 'auto 0' trong Serial hoac AUTO_INSECT_MS 0 trong config.h)
+[    0.0] BOOT   Smart Insect Trap trap01 | wake=0 | co hai=0 co loi=0 | ring=1
+
+===== 1. Khoi dong, ket noi Wi-Fi + MQTT =====
+[    0.0] UV     BAT
+[    0.0] FAN    quat hut nhe BAT (DEM)
+[    0.0] NET    ket noi Wi-Fi... thu lai sau 1052 ms
+[    1.1] NET    Wi-Fi OK (RSSI -58). Ket noi MQTT broker.hivemq.com:1883
+MQTT> 1052 huit/iot/nhom12/thao-demo-7391-smarttrap/trap01/status {"online":true,"fw":"1.0"}
+[    1.1] NET    MQTT OK, topic huit/iot/nhom12/thao-demo-7391-smarttrap/trap01/telemetry
+MQTT> 1052 huit/iot/nhom12/thao-demo-7391-smarttrap/trap01/telemetry {"d":"trap01","s":1,"t":1795000000,"u":0,"k":0,"c":2,"cf":0,"a":0,"h":0,"n":0,"bn":0,"v":4.00,"p":80,"fl":0,"r":0,"dr":0,"bo":27239,"bf":0,"tc":29.0,"hu":78,"lx":10,"rn":0,"md":0,"bp":0,"ct":30.0,"hs":0,"al":0,"en":0,"sg":0,"in":0,"wt":0}
+MQTT> 1052 huit/iot/nhom12/thao-demo-7391-smarttrap/trap01/telemetry {"d":"trap01","s":2,"t":1795000000,"u":0,"k":0,"c":2,"cf":0,"a":0,"h":0,"n":0,"bn":0,"v":3.87,"p":65,"fl":0,"r":0,"dr":0,"bo":27239,"bf":0,"tc":29.0,"hu":78,"lx":10,"rn":0,"md":0,"bp":0,"ct":30.0,"hs":0,"al":0,"en":0,"sg":0,"in":0,"wt":0}
+
+===== 2. PIR: con trung CO HAI (camera ao = muoi/ruoi) =====
+[    6.0] PIR    phat hien
+[    6.0] STG    1 con vao buong cho (1 con trong buong)
+[    6.8] STG    dong cua vao, phan loai 1 con
+[    6.8] FAN    quat hut nhe TAT (DEM)
+[    7.4] CAM    con 1/1: size=4.0mm rgb=(80,75,64) -> CO HAI (conf 73%)
+[    7.4] ACT    ca dot 1 con deu co hai -> hut manh xuong khoang. Co hai=1, khoang 0%
+MQTT> 7420 huit/iot/nhom12/thao-demo-7391-smarttrap/trap01/event {"d":"trap01","s":3,"t":1795000007,"u":7,"k":1,"c":0,"cf":73,"a":0,"h":1,"n":0,"bn":1,"v":3.87,"p":65,"fl":1,"r":-58,"dr":0,"bo":27239,"bf":0,"tc":29.0,"hu":78,"lx":10,"rn":0,"md":0,"bp":0,"ct":29.8,"hs":0,"al":1,"en":1,"sg":2,"in":0,"wt":0}
+[    8.0] HEAT   chua say (1 con): chi say o che do NGAY (dang DEM)
+[    9.2] FAN    quat hut nhe BAT (DEM)
+MQTT> 10040 huit/iot/nhom12/thao-demo-7391-smarttrap/trap01/telemetry {"d":"trap01","s":4,"t":1795000010,"u":10,"k":0,"c":2,"cf":0,"a":0,"h":1,"n":0,"bn":1,"v":3.87,"p":65,"fl":1,"r":-58,"dr":0,"bo":27239,"bf":0,"tc":29.0,"hu":78,"lx":10,"rn":0,"md":0,"bp":0,"ct":29.7,"hs":0,"al":1,"en":1,"sg":0,"in":1,"wt":0}
+
+===== 3. PIR: con trung CO LOI (camera ao = ong/buom) =====
+[   14.2] PIR    phat hien
+[   14.2] STG    1 con vao buong cho (1 con trong buong)
+[   15.0] STG    dong cua vao, phan loai 1 con
+[   15.0] FAN    quat hut nhe TAT (DEM)
+[   15.6] CAM    con 1/1: size=17.9mm rgb=(242,195,13) -> CO LOI (conf 100%)
+[   15.6] ACT    tha 1 con (co loi 1, khong chac 0). Co loi=1
+[   15.6] UV     TAT
+MQTT> 15620 huit/iot/nhom12/thao-demo-7391-smarttrap/trap01/event {"d":"trap01","s":5,"t":1795000015,"u":15,"k":1,"c":1,"cf":100,"a":0,"h":1,"n":1,"bn":1,"v":3.87,"p":65,"fl":1,"r":-58,"dr":0,"bo":27239,"bf":0,"tc":29.0,"hu":78,"lx":10,"rn":0,"md":0,"bp":0,"ct":29.6,"hs":0,"al":1,"en":2,"sg":2,"in":0,"wt":0}
+[   18.6] UV     BAT
+[   18.9] FAN    quat hut nhe BAT (DEM)
+MQTT> 20040 huit/iot/nhom12/thao-demo-7391-smarttrap/trap01/telemetry {"d":"trap01","s":6,"t":1795000020,"u":20,"k":0,"c":2,"cf":0,"a":0,"h":1,"n":1,"bn":1,"v":3.87,"p":65,"fl":1,"r":-58,"dr":0,"bo":27239,"bf":0,"tc":29.0,"hu":78,"lx":9,"rn":0,"md":0,"bp":0,"ct":29.5,"hs":0,"al":1,"en":2,"sg":0,"in":1,"wt":0}
+
+===== 4. Bam nut MAT MANG, 3 con co hai + 1 co loi xay ra khi offline =====
+[   20.5] NET    OFFLINE (gia lap mat mang) - du lieu se vao ring buffer
+[   22.5] PIR    phat hien
+[   22.5] STG    1 con vao buong cho (1 con trong buong)
+[   23.3] STG    dong cua vao, phan loai 1 con
+[   23.3] FAN    quat hut nhe TAT (DEM)
+[   23.9] CAM    con 1/1: size=4.2mm rgb=(73,64,62) -> CO HAI (conf 78%)
+[   23.9] ACT    ca dot 1 con deu co hai -> hut manh xuong khoang. Co hai=2, khoang 0%
+[   25.7] FAN    quat hut nhe BAT (DEM)
+[   26.7] PIR    phat hien
+[   26.7] STG    1 con vao buong cho (1 con trong buong)
+[   27.5] STG    dong cua vao, phan loai 1 con
+[   27.5] FAN    quat hut nhe TAT (DEM)
+[   28.1] CAM    con 1/1: size=5.0mm rgb=(103,98,79) -> CO HAI (conf 59%)
+[   28.1] ACT    ca dot 1 con deu co hai -> hut manh xuong khoang. Co hai=3, khoang 0%
+[   29.9] FAN    quat hut nhe BAT (DEM)
+[   30.9] PIR    phat hien
+[   30.9] STG    1 con vao buong cho (1 con trong buong)
+[   31.7] STG    dong cua vao, phan loai 1 con
+[   31.7] FAN    quat hut nhe TAT (DEM)
+[   32.3] CAM    con 1/1: size=9.3mm rgb=(250,175,34) -> CO LOI (conf 53%)
+[   32.3] ACT    tha 1 con (co loi 1, khong chac 0). Co loi=2
+[   32.3] UV     TAT
+[   35.1] PIR    phat hien
+[   35.1] STG    cua vao dang tha - 1 con cho ngoai (1 con)
+[   35.3] UV     BAT
+[   35.6] FAN    quat hut nhe BAT (DEM)
+[   35.6] STG    1 con cho ngoai bay vao buong
+[   36.4] STG    dong cua vao, phan loai 1 con
+[   36.4] FAN    quat hut nhe TAT (DEM)
+[   37.0] CAM    con 1/1: size=6.7mm rgb=(96,85,76) -> CO HAI (conf 45%)
+[   37.0] ACT    ca dot 1 con deu co hai -> hut manh xuong khoang. Co hai=4, khoang 0%
+[   38.8] FAN    quat hut nhe BAT (DEM)
+(ring buffer dang giu 5 ban ghi)
+
+===== 5. Bam nut lai: tu dong dong bo =====
+[   39.4] NET    bat lai mang, se tu dong dong bo (5 ban ghi dang cho)
+[   39.4] NET    ket noi Wi-Fi... thu lai sau 1242 ms
+[   40.5] NET    Wi-Fi OK (RSSI -58). Ket noi MQTT broker.hivemq.com:1883
+MQTT> 40542 huit/iot/nhom12/thao-demo-7391-smarttrap/trap01/status {"online":true,"fw":"1.0"}
+[   40.5] NET    MQTT OK, topic huit/iot/nhom12/thao-demo-7391-smarttrap/trap01/telemetry
+MQTT> 40542 huit/iot/nhom12/thao-demo-7391-smarttrap/trap01/event {"d":"trap01","s":7,"t":1795000023,"u":23,"k":1,"c":0,"cf":78,"a":0,"h":2,"n":1,"bn":2,"v":3.87,"p":65,"fl":1,"r":0,"dr":0,"bo":27239,"bf":1,"tc":29.0,"hu":78,"lx":9,"rn":0,"md":0,"bp":0,"ct":29.4,"hs":0,"al":2,"en":3,"sg":2,"in":0,"wt":0}
+[   40.5] SYNC   gui bu seq=7 (con 5)
+MQTT> 40542 huit/iot/nhom12/thao-demo-7391-smarttrap/trap01/event {"d":"trap01","s":8,"t":1795000028,"u":28,"k":1,"c":0,"cf":59,"a":0,"h":3,"n":1,"bn":3,"v":3.87,"p":65,"fl":1,"r":0,"dr":0,"bo":27239,"bf":1,"tc":29.0,"hu":78,"lx":9,"rn":0,"md":0,"bp":0,"ct":29.3,"hs":0,"al":3,"en":4,"sg":2,"in":0,"wt":0}
+[   40.5] SYNC   gui bu seq=8 (con 4)
+MQTT> 40542 huit/iot/nhom12/thao-demo-7391-smarttrap/trap01/telemetry {"d":"trap01","s":9,"t":1795000030,"u":30,"k":0,"c":2,"cf":0,"a":0,"h":3,"n":1,"bn":3,"v":3.87,"p":65,"fl":1,"r":0,"dr":0,"bo":27239,"bf":1,"tc":29.0,"hu":78,"lx":10,"rn":0,"md":0,"bp":0,"ct":29.3,"hs":0,"al":3,"en":4,"sg":0,"in":1,"wt":0}
+[   40.5] SYNC   gui bu seq=9 (con 3)
+MQTT> 40544 huit/iot/nhom12/thao-demo-7391-smarttrap/trap01/event {"d":"trap01","s":10,"t":1795000032,"u":32,"k":1,"c":1,"cf":53,"a":0,"h":3,"n":2,"bn":3,"v":3.87,"p":65,"fl":1,"r":0,"dr":0,"bo":27239,"bf":1,"tc":29.0,"hu":78,"lx":10,"rn":0,"md":0,"bp":0,"ct":29.3,"hs":0,"al":3,"en":5,"sg":2,"in":0,"wt":0}
+[   40.5] SYNC   gui bu seq=10 (con 2)
+MQTT> 40544 huit/iot/nhom12/thao-demo-7391-smarttrap/trap01/event {"d":"trap01","s":11,"t":1795000037,"u":37,"k":1,"c":0,"cf":45,"a":0,"h":4,"n":2,"bn":4,"v":3.87,"p":65,"fl":1,"r":0,"dr":0,"bo":27239,"bf":1,"tc":29.0,"hu":78,"lx":9,"rn":0,"md":0,"bp":0,"ct":29.2,"hs":0,"al":4,"en":6,"sg":2,"in":0,"wt":0}
+[   40.5] SYNC   gui bu seq=11 (con 1)
+MQTT> 40544 huit/iot/nhom12/thao-demo-7391-smarttrap/trap01/telemetry {"d":"trap01","s":12,"t":1795000040,"u":40,"k":0,"c":2,"cf":0,"a":0,"h":4,"n":2,"bn":4,"v":3.87,"p":65,"fl":1,"r":0,"dr":0,"bo":27239,"bf":0,"tc":29.0,"hu":78,"lx":9,"rn":0,"md":0,"bp":0,"ct":29.2,"hs":0,"al":4,"en":6,"sg":0,"in":1,"wt":0}
+MQTT> 50040 huit/iot/nhom12/thao-demo-7391-smarttrap/trap01/telemetry {"d":"trap01","s":13,"t":1795000050,"u":50,"k":0,"c":2,"cf":0,"a":0,"h":4,"n":2,"bn":4,"v":3.87,"p":65,"fl":1,"r":-58,"dr":0,"bo":27239,"bf":0,"tc":29.0,"hu":78,"lx":9,"rn":0,"md":0,"bp":0,"ct":29.1,"hs":0,"al":4,"en":6,"sg":0,"in":1,"wt":0}
+(ring buffer con 0 ban ghi)
+
+===== 6. Pin yeu (Vbat ~3.45V) =====
+[   58.0] ALERT  pin yeu 3.54V (<3.55V) -> che do tiet kiem, tat UV. Wokwi: keo bien tro len >=3.70V de thoat
+[   58.0] UV     TAT
+[   58.0] FAN    quat hut nhe TAT (DEM)
+MQTT> 58000 huit/iot/nhom12/thao-demo-7391-smarttrap/trap01/alert {"d":"trap01","s":14,"t":1795000058,"u":58,"k":2,"c":2,"cf":0,"a":1,"h":4,"n":2,"bn":4,"v":3.54,"p":18,"fl":25,"r":-58,"dr":0,"bo":27239,"bf":0,"tc":29.0,"hu":78,"lx":9,"rn":0,"md":0,"bp":0,"ct":29.1,"hs":0,"al":4,"en":6,"sg":0,"in":1,"wt":0}
+MQTT> 60000 huit/iot/nhom12/thao-demo-7391-smarttrap/trap01/telemetry {"d":"trap01","s":15,"t":1795000060,"u":60,"k":0,"c":2,"cf":0,"a":0,"h":4,"n":2,"bn":4,"v":3.51,"p":13,"fl":24,"r":-58,"dr":0,"bo":27239,"bf":0,"tc":29.0,"hu":78,"lx":9,"rn":0,"md":0,"bp":0,"ct":29.1,"hs":0,"al":4,"en":6,"sg":0,"in":0,"wt":0}
+
+===== 7. Pin phuc hoi (Vbat ~3.9V) =====
+[   67.0] PWR    pin phuc hoi 3.73V, thoat tiet kiem
+[   67.0] UV     BAT
+[   67.0] FAN    quat hut nhe BAT (DEM)
+MQTT> 70000 huit/iot/nhom12/thao-demo-7391-smarttrap/trap01/telemetry {"d":"trap01","s":16,"t":1795000070,"u":70,"k":0,"c":2,"cf":0,"a":0,"h":4,"n":2,"bn":4,"v":3.82,"p":58,"fl":1,"r":-58,"dr":0,"bo":27239,"bf":0,"tc":29.0,"hu":78,"lx":9,"rn":0,"md":0,"bp":0,"ct":29.1,"hs":0,"al":4,"en":6,"sg":0,"in":1,"wt":0}
+MQTT> 80000 huit/iot/nhom12/thao-demo-7391-smarttrap/trap01/telemetry {"d":"trap01","s":17,"t":1795000080,"u":80,"k":0,"c":2,"cf":0,"a":0,"h":4,"n":2,"bn":4,"v":3.89,"p":68,"fl":1,"r":-58,"dr":0,"bo":27239,"bf":0,"tc":29.0,"hu":78,"lx":10,"rn":0,"md":0,"bp":0,"ct":29.0,"hs":0,"al":4,"en":6,"sg":0,"in":1,"wt":0}
+MQTT> 90000 huit/iot/nhom12/thao-demo-7391-smarttrap/trap01/telemetry {"d":"trap01","s":18,"t":1795000090,"u":90,"k":0,"c":2,"cf":0,"a":0,"h":4,"n":2,"bn":4,"v":3.90,"p":69,"fl":1,"r":-58,"dr":0,"bo":27239,"bf":0,"tc":29.0,"hu":78,"lx":9,"rn":0,"md":0,"bp":0,"ct":29.0,"hs":0,"al":4,"en":6,"sg":0,"in":1,"wt":0}
+
+===== 8. Khoang day dan: moi con hut vao muc xac cao them (sieu am 20 cm -> 4 cm) =====
+[   93.4] PIR    phat hien
+[   93.4] STG    1 con vao buong cho (1 con trong buong)
+[   94.2] STG    dong cua vao, phan loai 1 con
+[   94.2] FAN    quat hut nhe TAT (DEM)
+[   94.8] CAM    con 1/1: size=9.9mm rgb=(171,146,113) -> KHONG CHAC (conf 4%)
+[   94.8] ACT    tha 1 con (co loi 0, khong chac 1). Co loi=2
+[   94.8] UV     TAT
+MQTT> 94820 huit/iot/nhom12/thao-demo-7391-smarttrap/trap01/event {"d":"trap01","s":19,"t":1795000094,"u":94,"k":1,"c":2,"cf":4,"a":0,"h":4,"n":2,"bn":4,"v":3.90,"p":70,"fl":1,"r":-58,"dr":0,"bo":27239,"bf":0,"tc":29.0,"hu":78,"lx":9,"rn":0,"md":0,"bp":6,"ct":29.0,"hs":0,"al":4,"en":7,"sg":2,"in":0,"wt":0}
+[   96.9] PIR    phat hien
+[   96.9] STG    cua vao dang tha - 1 con cho ngoai (1 con)
+[   97.8] UV     BAT
+[   98.1] FAN    quat hut nhe BAT (DEM)
+[   98.1] STG    1 con cho ngoai bay vao buong
+[   98.9] STG    dong cua vao, phan loai 1 con
+[   98.9] FAN    quat hut nhe TAT (DEM)
+[   99.5] CAM    con 1/1: size=5.4mm rgb=(75,66,71) -> CO HAI (conf 66%)
+[   99.5] ACT    ca dot 1 con deu co hai -> hut manh xuong khoang. Co hai=5, khoang 13%
+MQTT> 99522 huit/iot/nhom12/thao-demo-7391-smarttrap/trap01/event {"d":"trap01","s":20,"t":1795000099,"u":99,"k":1,"c":0,"cf":66,"a":0,"h":5,"n":2,"bn":5,"v":3.90,"p":70,"fl":1,"r":-58,"dr":0,"bo":27239,"bf":0,"tc":29.0,"hu":78,"lx":10,"rn":0,"md":0,"bp":13,"ct":29.0,"hs":0,"al":5,"en":8,"sg":2,"in":0,"wt":0}
+MQTT> 100000 huit/iot/nhom12/thao-demo-7391-smarttrap/trap01/telemetry {"d":"trap01","s":21,"t":1795000100,"u":100,"k":0,"c":2,"cf":0,"a":0,"h":5,"n":2,"bn":5,"v":3.90,"p":70,"fl":3,"r":-58,"dr":0,"bo":27239,"bf":0,"tc":29.0,"hu":78,"lx":10,"rn":0,"md":0,"bp":13,"ct":29.0,"hs":0,"al":5,"en":8,"sg":3,"in":0,"wt":0}
+[  100.4] PIR    phat hien
+[  100.4] STG    cua vao dang hut - 1 con cho ngoai (1 con)
+[  101.3] FAN    quat hut nhe BAT (DEM)
+[  101.3] STG    1 con cho ngoai bay vao buong
+[  102.1] STG    dong cua vao, phan loai 1 con
+[  102.1] FAN    quat hut nhe TAT (DEM)
+[  102.7] CAM    con 1/1: size=5.4mm rgb=(72,64,67) -> CO HAI (conf 66%)
+[  102.7] ACT    ca dot 1 con deu co hai -> hut manh xuong khoang. Co hai=6, khoang 19%
+MQTT> 102724 huit/iot/nhom12/thao-demo-7391-smarttrap/trap01/event {"d":"trap01","s":22,"t":1795000102,"u":102,"k":1,"c":0,"cf":66,"a":0,"h":6,"n":2,"bn":6,"v":3.90,"p":70,"fl":1,"r":-58,"dr":0,"bo":27239,"bf":0,"tc":29.0,"hu":78,"lx":10,"rn":0,"md":0,"bp":19,"ct":29.0,"hs":0,"al":6,"en":9,"sg":2,"in":0,"wt":0}
+[  103.9] PIR    phat hien
+[  103.9] STG    cua vao dang hut - 1 con cho ngoai (1 con)
+[  104.5] FAN    quat hut nhe BAT (DEM)
+[  104.5] STG    1 con cho ngoai bay vao buong
+[  105.3] STG    dong cua vao, phan loai 1 con
+[  105.3] FAN    quat hut nhe TAT (DEM)
+[  105.9] CAM    con 1/1: size=4.2mm rgb=(65,61,56) -> CO HAI (conf 78%)
+[  105.9] ACT    ca dot 1 con deu co hai -> hut manh xuong khoang. Co hai=7, khoang 25%
+MQTT> 105926 huit/iot/nhom12/thao-demo-7391-smarttrap/trap01/event {"d":"trap01","s":23,"t":1795000105,"u":105,"k":1,"c":0,"cf":78,"a":0,"h":7,"n":2,"bn":7,"v":3.90,"p":70,"fl":1,"r":-58,"dr":0,"bo":27239,"bf":0,"tc":29.0,"hu":78,"lx":10,"rn":0,"md":0,"bp":25,"ct":29.0,"hs":0,"al":7,"en":10,"sg":2,"in":0,"wt":0}
+[  107.4] PIR    phat hien
+[  107.4] STG    cua vao dang hut - 1 con cho ngoai (1 con)
+[  107.7] FAN    quat hut nhe BAT (DEM)
+[  107.7] STG    1 con cho ngoai bay vao buong
+[  108.5] STG    dong cua vao, phan loai 1 con
+[  108.5] FAN    quat hut nhe TAT (DEM)
+[  109.1] CAM    con 1/1: size=5.5mm rgb=(108,94,96) -> CO HAI (conf 65%)
+[  109.1] ACT    ca dot 1 con deu co hai -> hut manh xuong khoang. Co hai=8, khoang 31%
+MQTT> 109128 huit/iot/nhom12/thao-demo-7391-smarttrap/trap01/event {"d":"trap01","s":24,"t":1795000109,"u":109,"k":1,"c":0,"cf":65,"a":0,"h":8,"n":2,"bn":8,"v":3.90,"p":70,"fl":1,"r":-58,"dr":0,"bo":27239,"bf":0,"tc":29.0,"hu":78,"lx":10,"rn":0,"md":0,"bp":31,"ct":29.0,"hs":0,"al":8,"en":11,"sg":2,"in":0,"wt":0}
+MQTT> 110000 huit/iot/nhom12/thao-demo-7391-smarttrap/trap01/telemetry {"d":"trap01","s":25,"t":1795000110,"u":110,"k":0,"c":2,"cf":0,"a":0,"h":8,"n":2,"bn":8,"v":3.90,"p":70,"fl":3,"r":-58,"dr":0,"bo":27239,"bf":0,"tc":29.0,"hu":78,"lx":10,"rn":0,"md":0,"bp":31,"ct":29.0,"hs":0,"al":8,"en":11,"sg":3,"in":0,"wt":0}
+[  110.9] PIR    phat hien
+[  110.9] STG    cua vao dang molai - 1 con cho ngoai (1 con)
+[  110.9] FAN    quat hut nhe BAT (DEM)
+[  110.9] STG    1 con cho ngoai bay vao buong
+[  111.7] STG    dong cua vao, phan loai 1 con
+[  111.7] FAN    quat hut nhe TAT (DEM)
+[  112.3] CAM    con 1/1: size=6.2mm rgb=(100,96,83) -> CO HAI (conf 56%)
+[  112.3] ACT    ca dot 1 con deu co hai -> hut manh xuong khoang. Co hai=9, khoang 38%
+MQTT> 112330 huit/iot/nhom12/thao-demo-7391-smarttrap/trap01/event {"d":"trap01","s":26,"t":1795000112,"u":112,"k":1,"c":0,"cf":56,"a":0,"h":9,"n":2,"bn":9,"v":3.90,"p":69,"fl":1,"r":-58,"dr":0,"bo":27239,"bf":0,"tc":29.0,"hu":78,"lx":10,"rn":0,"md":0,"bp":38,"ct":29.0,"hs":0,"al":9,"en":12,"sg":2,"in":0,"wt":0}
+[  114.1] FAN    quat hut nhe BAT (DEM)
+[  114.4] PIR    phat hien
+[  114.4] STG    1 con vao buong cho (1 con trong buong)
+[  115.2] STG    dong cua vao, phan loai 1 con
+[  115.2] FAN    quat hut nhe TAT (DEM)
+[  115.8] CAM    con 1/1: size=6.1mm rgb=(100,94,89) -> CO HAI (conf 59%)
+[  115.8] ACT    ca dot 1 con deu co hai -> hut manh xuong khoang. Co hai=10, khoang 44%
+MQTT> 115820 huit/iot/nhom12/thao-demo-7391-smarttrap/trap01/event {"d":"trap01","s":27,"t":1795000115,"u":115,"k":1,"c":0,"cf":59,"a":0,"h":10,"n":2,"bn":10,"v":3.90,"p":70,"fl":1,"r":-58,"dr":0,"bo":27239,"bf":0,"tc":29.0,"hu":78,"lx":10,"rn":0,"md":0,"bp":44,"ct":29.0,"hs":0,"al":10,"en":13,"sg":2,"in":0,"wt":0}
+[  117.6] FAN    quat hut nhe BAT (DEM)
+[  117.9] PIR    phat hien
+[  117.9] STG    1 con vao buong cho (1 con trong buong)
+[  118.7] STG    dong cua vao, phan loai 1 con
+[  118.7] FAN    quat hut nhe TAT (DEM)
+[  119.3] CAM    con 1/1: size=5.4mm rgb=(89,79,78) -> CO HAI (conf 66%)
+[  119.3] ACT    ca dot 1 con deu co hai -> hut manh xuong khoang. Co hai=11, khoang 50%
+MQTT> 119320 huit/iot/nhom12/thao-demo-7391-smarttrap/trap01/event {"d":"trap01","s":28,"t":1795000119,"u":119,"k":1,"c":0,"cf":66,"a":0,"h":11,"n":2,"bn":11,"v":3.91,"p":70,"fl":1,"r":-58,"dr":0,"bo":27239,"bf":0,"tc":29.0,"hu":78,"lx":9,"rn":0,"md":0,"bp":50,"ct":29.0,"hs":0,"al":11,"en":14,"sg":2,"in":0,"wt":0}
+MQTT> 120000 huit/iot/nhom12/thao-demo-7391-smarttrap/trap01/telemetry {"d":"trap01","s":29,"t":1795000120,"u":120,"k":0,"c":2,"cf":0,"a":0,"h":11,"n":2,"bn":11,"v":3.91,"p":70,"fl":3,"r":-58,"dr":0,"bo":27239,"bf":0,"tc":29.0,"hu":78,"lx":9,"rn":0,"md":0,"bp":50,"ct":29.0,"hs":0,"al":11,"en":14,"sg":3,"in":0,"wt":0}
+[  121.1] FAN    quat hut nhe BAT (DEM)
+[  121.4] PIR    phat hien
+[  121.4] STG    1 con vao buong cho (1 con trong buong)
+[  122.2] STG    dong cua vao, phan loai 1 con
+[  122.2] FAN    quat hut nhe TAT (DEM)
+[  122.8] CAM    con 1/1: size=6.9mm rgb=(81,77,72) -> CO HAI (conf 51%)
+[  122.8] ACT    ca dot 1 con deu co hai -> hut manh xuong khoang. Co hai=12, khoang 56%
+MQTT> 122820 huit/iot/nhom12/thao-demo-7391-smarttrap/trap01/event {"d":"trap01","s":30,"t":1795000122,"u":122,"k":1,"c":0,"cf":51,"a":0,"h":12,"n":2,"bn":12,"v":3.90,"p":70,"fl":1,"r":-58,"dr":0,"bo":27239,"bf":0,"tc":29.0,"hu":78,"lx":9,"rn":0,"md":0,"bp":56,"ct":29.0,"hs":0,"al":12,"en":15,"sg":2,"in":0,"wt":0}
+[  124.6] FAN    quat hut nhe BAT (DEM)
+[  124.9] PIR    phat hien
+[  124.9] STG    1 con vao buong cho (1 con trong buong)
+[  125.7] STG    dong cua vao, phan loai 1 con
+[  125.7] FAN    quat hut nhe TAT (DEM)
+[  126.3] CAM    con 1/1: size=6.0mm rgb=(103,98,83) -> CO HAI (conf 54%)
+[  126.3] ACT    ca dot 1 con deu co hai -> hut manh xuong khoang. Co hai=13, khoang 63%
+MQTT> 126320 huit/iot/nhom12/thao-demo-7391-smarttrap/trap01/event {"d":"trap01","s":31,"t":1795000126,"u":126,"k":1,"c":0,"cf":54,"a":0,"h":13,"n":2,"bn":13,"v":3.90,"p":70,"fl":1,"r":-58,"dr":0,"bo":27239,"bf":0,"tc":29.0,"hu":78,"lx":9,"rn":0,"md":0,"bp":63,"ct":29.0,"hs":0,"al":13,"en":16,"sg":2,"in":0,"wt":0}
+[  128.1] FAN    quat hut nhe BAT (DEM)
+[  128.4] PIR    phat hien
+[  128.4] STG    1 con vao buong cho (1 con trong buong)
+[  129.2] STG    dong cua vao, phan loai 1 con
+[  129.2] FAN    quat hut nhe TAT (DEM)
+[  129.8] CAM    con 1/1: size=2.9mm rgb=(83,76,62) -> CO HAI (conf 77%)
+[  129.8] ACT    ca dot 1 con deu co hai -> hut manh xuong khoang. Co hai=14, khoang 69%
+MQTT> 129820 huit/iot/nhom12/thao-demo-7391-smarttrap/trap01/event {"d":"trap01","s":32,"t":1795000129,"u":129,"k":1,"c":0,"cf":77,"a":0,"h":14,"n":2,"bn":14,"v":3.91,"p":70,"fl":1,"r":-58,"dr":0,"bo":27239,"bf":0,"tc":29.0,"hu":78,"lx":9,"rn":0,"md":0,"bp":69,"ct":29.0,"hs":0,"al":14,"en":17,"sg":2,"in":0,"wt":0}
+MQTT> 130000 huit/iot/nhom12/thao-demo-7391-smarttrap/trap01/telemetry {"d":"trap01","s":33,"t":1795000130,"u":130,"k":0,"c":2,"cf":0,"a":0,"h":14,"n":2,"bn":14,"v":3.91,"p":70,"fl":3,"r":-58,"dr":0,"bo":27239,"bf":0,"tc":29.0,"hu":78,"lx":9,"rn":0,"md":0,"bp":69,"ct":29.0,"hs":0,"al":14,"en":17,"sg":3,"in":0,"wt":0}
+[  131.6] FAN    quat hut nhe BAT (DEM)
+[  131.9] PIR    phat hien
+[  131.9] STG    1 con vao buong cho (1 con trong buong)
+[  132.7] STG    dong cua vao, phan loai 1 con
+[  132.7] FAN    quat hut nhe TAT (DEM)
+[  133.3] CAM    con 1/1: size=3.1mm rgb=(105,102,86) -> CO HAI (conf 85%)
+[  133.3] ACT    ca dot 1 con deu co hai -> hut manh xuong khoang. Co hai=15, khoang 75%
+MQTT> 133320 huit/iot/nhom12/thao-demo-7391-smarttrap/trap01/event {"d":"trap01","s":34,"t":1795000133,"u":133,"k":1,"c":0,"cf":85,"a":0,"h":15,"n":2,"bn":15,"v":3.91,"p":70,"fl":1,"r":-58,"dr":0,"bo":27239,"bf":0,"tc":29.0,"hu":78,"lx":9,"rn":0,"md":0,"bp":75,"ct":29.0,"hs":0,"al":15,"en":18,"sg":2,"in":0,"wt":0}
+[  135.1] FAN    quat hut nhe BAT (DEM)
+[  135.4] PIR    phat hien
+[  135.4] STG    1 con vao buong cho (1 con trong buong)
+[  136.2] STG    dong cua vao, phan loai 1 con
+[  136.2] FAN    quat hut nhe TAT (DEM)
+[  136.8] CAM    con 1/1: size=5.4mm rgb=(86,76,81) -> CO HAI (conf 66%)
+[  136.8] ACT    ca dot 1 con deu co hai -> hut manh xuong khoang. Co hai=16, khoang 81%
+MQTT> 136820 huit/iot/nhom12/thao-demo-7391-smarttrap/trap01/event {"d":"trap01","s":35,"t":1795000136,"u":136,"k":1,"c":0,"cf":66,"a":0,"h":16,"n":2,"bn":16,"v":3.91,"p":70,"fl":1,"r":-58,"dr":0,"bo":27239,"bf":0,"tc":29.0,"hu":78,"lx":9,"rn":0,"md":0,"bp":81,"ct":29.0,"hs":0,"al":16,"en":19,"sg":2,"in":0,"wt":0}
+[  138.6] FAN    quat hut nhe BAT (DEM)
+[  138.9] PIR    phat hien
+[  138.9] STG    1 con vao buong cho (1 con trong buong)
+[  139.7] STG    dong cua vao, phan loai 1 con
+[  139.7] FAN    quat hut nhe TAT (DEM)
+[  140.0] ALERT  khoang chua day 88% -> ngung hut, tat UV
+[  140.0] UV     TAT
+MQTT> 140000 huit/iot/nhom12/thao-demo-7391-smarttrap/trap01/alert {"d":"trap01","s":36,"t":1795000140,"u":140,"k":2,"c":0,"cf":100,"a":2,"h":16,"n":2,"bn":16,"v":3.90,"p":70,"fl":5,"r":-58,"dr":0,"bo":27239,"bf":0,"tc":29.0,"hu":78,"lx":9,"rn":0,"md":0,"bp":88,"ct":29.0,"hs":0,"al":16,"en":20,"sg":2,"in":0,"wt":0}
+MQTT> 140000 huit/iot/nhom12/thao-demo-7391-smarttrap/trap01/telemetry {"d":"trap01","s":37,"t":1795000140,"u":140,"k":0,"c":2,"cf":0,"a":0,"h":16,"n":2,"bn":16,"v":3.90,"p":70,"fl":5,"r":-58,"dr":0,"bo":27239,"bf":0,"tc":29.0,"hu":78,"lx":9,"rn":0,"md":0,"bp":88,"ct":29.0,"hs":0,"al":16,"en":20,"sg":2,"in":0,"wt":0}
+[  140.3] CAM    con 1/1: size=4.6mm rgb=(63,54,51) -> CO HAI (conf 69%)
+[  140.3] ACT    ca dot 1 con deu co hai -> hut manh xuong khoang. Co hai=17, khoang 88%
+MQTT> 140320 huit/iot/nhom12/thao-demo-7391-smarttrap/trap01/event {"d":"trap01","s":38,"t":1795000140,"u":140,"k":1,"c":0,"cf":69,"a":0,"h":17,"n":2,"bn":17,"v":3.90,"p":70,"fl":4,"r":-58,"dr":0,"bo":27239,"bf":0,"tc":29.0,"hu":78,"lx":9,"rn":0,"md":0,"bp":88,"ct":29.0,"hs":0,"al":17,"en":20,"sg":2,"in":0,"wt":0}
+[  141.8] STG    giu cua vao dong
+
+===== 9. Do khoang =====
+[  145.5] BIN    da do khoang chua (Wokwi: keo khoang cach HC-SR04 ve ~20 cm)
+[  146.0] BIN    khoang con 0% -> hoat dong lai
+[  146.0] UV     BAT
+[  146.0] STG    mo lai cua vao
+[  146.3] FAN    quat hut nhe BAT (DEM)
+
+KET THUC: co hai=17 co loi=2 khoang=0% seq=38

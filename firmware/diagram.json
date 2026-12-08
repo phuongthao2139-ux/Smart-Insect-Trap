@@ -1,0 +1,808 @@
+{
+  "version": 1,
+  "author": "Nhom 12 - Do an IoT - Smart Insect Trap",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pir-motion-sensor",
+      "id": "pir",
+      "top": -150,
+      "left": -140,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "camsw",
+      "top": 150,
+      "left": -150,
+      "attrs": {
+        "value": "0"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "bat",
+      "top": 230,
+      "left": -130,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "rly_uv",
+      "top": -190,
+      "left": 240,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_uv",
+      "top": -150,
+      "left": 420,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_uv",
+      "top": -190,
+      "left": 490,
+      "attrs": {
+        "color": "purple",
+        "label": "UV"
+      }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "rly_fan",
+      "top": -60,
+      "left": 240,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_fan",
+      "top": -20,
+      "left": 420,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_fan",
+      "top": -60,
+      "left": 490,
+      "attrs": {
+        "color": "blue",
+        "label": "Quat"
+      }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo",
+      "top": 60,
+      "left": 260,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_off",
+      "top": 200,
+      "left": 260,
+      "attrs": {
+        "color": "yellow",
+        "label": "Mat mang"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_empty",
+      "top": 260,
+      "left": 260,
+      "attrs": {
+        "color": "green",
+        "label": "Do khoang"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_alert",
+      "top": 150,
+      "left": 400,
+      "attrs": {
+        "color": "red",
+        "label": "Canh bao"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_alert",
+      "top": 200,
+      "left": 400,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled",
+      "top": -235,
+      "left": 60,
+      "attrs": {
+        "i2cAddress": "0x3c"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz",
+      "top": 120,
+      "left": 150,
+      "attrs": {
+        "volume": "0.1"
+      }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr",
+      "top": 250,
+      "left": 60,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht",
+      "top": 10,
+      "left": -170,
+      "attrs": {
+        "temperature": "29",
+        "humidity": "78"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "rain",
+      "top": 320,
+      "left": -130,
+      "attrs": {
+        "value": "0"
+      }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "sonar",
+      "top": 340,
+      "left": 70,
+      "attrs": {
+        "distance": "20"
+      }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "rly_heat",
+      "top": 70,
+      "left": 640,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_heat",
+      "top": 110,
+      "left": 820,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_heat",
+      "top": 70,
+      "left": 890,
+      "attrs": {
+        "color": "orange",
+        "label": "Say"
+      }
+    },
+    {
+      "type": "wokwi-ntc-temperature-sensor",
+      "id": "ntc",
+      "top": 420,
+      "left": -150,
+      "attrs": {
+        "temperature": "30"
+      }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo_in",
+      "top": 200,
+      "left": 640,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_in",
+      "top": 330,
+      "left": 820,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_in",
+      "top": 290,
+      "left": 890,
+      "attrs": {
+        "color": "cyan",
+        "label": "Hut nhe"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX0",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX0",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "pir:VCC",
+      "esp:VIN",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "pir:GND",
+      "esp:GND.2",
+      "black",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "pir:OUT",
+      "esp:D13",
+      "green",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "camsw:2",
+      "esp:D14",
+      "green",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "camsw:1",
+      "esp:GND.2",
+      "black",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "camsw:3",
+      "esp:3V3",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "bat:VCC",
+      "esp:3V3",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "bat:GND",
+      "esp:GND.2",
+      "black",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "bat:SIG",
+      "esp:D34",
+      "orange",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "rly_uv:VCC",
+      "esp:VIN",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "rly_uv:GND",
+      "esp:GND.1",
+      "black",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "rly_uv:IN",
+      "esp:D26",
+      "violet",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "rly_uv:COM",
+      "esp:VIN",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "rly_uv:NO",
+      "r_uv:1",
+      "violet",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "r_uv:2",
+      "led_uv:A",
+      "violet",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "led_uv:C",
+      "esp:GND.1",
+      "black",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "rly_fan:VCC",
+      "esp:VIN",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "rly_fan:GND",
+      "esp:GND.1",
+      "black",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "rly_fan:IN",
+      "esp:D27",
+      "blue",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "rly_fan:COM",
+      "esp:VIN",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "rly_fan:NO",
+      "r_fan:1",
+      "blue",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "r_fan:2",
+      "led_fan:A",
+      "blue",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "led_fan:C",
+      "esp:GND.1",
+      "black",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "servo:V+",
+      "esp:VIN",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "servo:GND",
+      "esp:GND.1",
+      "black",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "servo:PWM",
+      "esp:D18",
+      "orange",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "btn_off:1.l",
+      "esp:D32",
+      "yellow",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "btn_off:2.l",
+      "esp:GND.2",
+      "black",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "btn_empty:1.l",
+      "esp:D33",
+      "green",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "btn_empty:2.l",
+      "esp:GND.2",
+      "black",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "esp:D15",
+      "r_alert:1",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "r_alert:2",
+      "led_alert:A",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "led_alert:C",
+      "esp:GND.1",
+      "black",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "oled:GND",
+      "esp:GND.1",
+      "black",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "oled:VCC",
+      "esp:3V3",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "oled:SCL",
+      "esp:D22",
+      "green",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "oled:SDA",
+      "esp:D21",
+      "blue",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "bz:1",
+      "esp:GND.1",
+      "black",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "bz:2",
+      "esp:D25",
+      "orange",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "ldr:VCC",
+      "esp:3V3",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "ldr:GND",
+      "esp:GND.1",
+      "black",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "ldr:AO",
+      "esp:D35",
+      "purple",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "dht:VCC",
+      "esp:3V3",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "dht:GND",
+      "esp:GND.2",
+      "black",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "dht:SDA",
+      "esp:D4",
+      "green",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "rain:VCC",
+      "esp:3V3",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "rain:GND",
+      "esp:GND.2",
+      "black",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "rain:SIG",
+      "esp:VN",
+      "blue",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "sonar:VCC",
+      "esp:VIN",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "sonar:GND",
+      "esp:GND.1",
+      "black",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "sonar:TRIG",
+      "esp:TX2",
+      "orange",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "sonar:ECHO",
+      "esp:RX2",
+      "yellow",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "rly_heat:VCC",
+      "esp:VIN",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "rly_heat:GND",
+      "esp:GND.1",
+      "black",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "rly_heat:IN",
+      "esp:D19",
+      "orange",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "rly_heat:COM",
+      "esp:VIN",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "rly_heat:NO",
+      "r_heat:1",
+      "orange",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "r_heat:2",
+      "led_heat:A",
+      "orange",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "led_heat:C",
+      "esp:GND.1",
+      "black",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "ntc:VCC",
+      "esp:3V3",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "ntc:GND",
+      "esp:GND.2",
+      "black",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "ntc:OUT",
+      "esp:VP",
+      "green",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "servo_in:V+",
+      "esp:VIN",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "servo_in:GND",
+      "esp:GND.1",
+      "black",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "servo_in:PWM",
+      "esp:D23",
+      "orange",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "esp:D5",
+      "r_in:1",
+      "cyan",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "r_in:2",
+      "led_in:A",
+      "cyan",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "led_in:C",
+      "esp:GND.1",
+      "black",
+      [
+        "v0"
+      ]
+    ]
+  ],
+  "dependencies": {}
+}

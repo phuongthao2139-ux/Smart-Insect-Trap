@@ -1,0 +1,14 @@
+{
+ "MSP": {
+  "auroc_known_vs_unknown": 0.8296,
+  "threshold": 0.8854,
+  "pest_trapped": 0.2521,
+  "unknown_trapped": 0.0024
+ },
+ "KNN": {
+  "auroc_known_vs_unknown": 0.8099,
+  "threshold": 0.7668,
+  "pest_trapped": 0.4924,
+  "unknown_trapped": 0.0323
+ }
+}

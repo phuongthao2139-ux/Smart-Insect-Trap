@@ -1,0 +1,36 @@
+syntax = "proto3";
+package smarttrap;
+
+// Gói tin bẫy -> cloud. Mã thiết bị nằm ở topic MQTT nên không lặp lại trong payload.
+message TrapRecord {
+  uint32 seq        = 1;   // số thứ tự tăng dần, cloud dùng để khử trùng lặp
+  uint32 ts         = 2;   // epoch giây (0 nếu chưa có NTP)
+  uint32 uptime_s   = 3;
+  uint32 type       = 4;   // 0 telemetry, 1 event, 2 alert
+  uint32 cls        = 5;   // 0 có hại, 1 có lợi, 2 chưa chắc chắn
+  uint32 conf       = 6;   // % tin cậy
+  uint32 harmful    = 7;
+  uint32 beneficial = 8;
+  uint32 vbat_mv    = 9;
+  uint32 soc        = 10;
+  uint32 flags      = 11;  // bit0 UV, bit1 quạt, bit2 khoang đầy, bit3 pin yếu, bit4 tiết kiệm điện, bit5 cửa mở, bit6 lỗi cảm biến, bit7 đang sấy
+  sint32 rssi       = 12;
+  uint32 dropped    = 13;
+  uint32 alert      = 14;  // 1 pin yếu, 2 khoang đầy, 3 pin cạn, 4 quá nhiệt, 5 sấy xong, 6 sấy không đạt nhiệt, 7 quá nhiệt khoang (ngắt khẩn)
+  uint32 replayed   = 15;  // 1 = bản ghi gửi bù từ bộ đệm offline
+  uint32 bin        = 16;  // số côn trùng đang trong khoang chứa
+  uint32 boot       = 17;  // mã phiên khởi động; cặp (boot, seq) là khoá khử trùng lặp
+  sint32 temp_dc    = 18;  // nhiệt độ x10 °C (DHT22)
+  uint32 hum        = 19;  // độ ẩm %
+  uint32 light      = 20;  // ánh sáng % (LDR, đo lúc UV tắt)
+  uint32 rain       = 21;  // mưa % (0 = khô)
+  uint32 mode       = 22;  // 0 đêm, 1 ngày, 2 mưa, 3 nóng, 4 lạnh
+  uint32 bin_pct    = 23;  // mức đầy khoang chứa % (siêu âm)
+  sint32 chamber_dc = 24;  // nhiệt độ khoang x10 °C (NTC)
+  uint32 heat       = 25;  // 0 nghỉ, 1 đang nung, 2 đang giữ nhiệt
+  uint32 alive      = 26;  // số côn trùng có hại trong khoang chưa sấy diệt
+  uint32 entries    = 27;  // tổng số côn trùng đã vào buồng chờ (cảm biến lối vào)
+  uint32 stage      = 28;  // buồng chờ: 0 mở, 1 gom, 2 đóng + phân loại, 3 hút, 4 thả, 5 mở lại, 6 đóng (mưa/sấy/đầy)
+  uint32 intake     = 29;  // 1 = quạt hút nhẹ ở cổ phễu đang chạy
+  uint32 waiting    = 30;  // số con chờ ngoài cửa vào
+}

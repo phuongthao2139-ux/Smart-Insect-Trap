@@ -1,0 +1,119 @@
+{
+ "base": {
+  "wh_per_day": {
+   "esp32_wifi": 0.20188235294117648,
+   "esp32_sleep": 0.013976470588235292,
+   "camera": 0.049019607843137254,
+   "fan": 0.051470588235294115,
+   "servo": 0.022058823529411766,
+   "relay_uv": 1.6470588235294117,
+   "uv_led": 7.0588235294117645,
+   "heater": 0.0,
+   "intake_fan": 0.0
+  },
+  "total_wh": 9.04,
+  "mah_per_day": 2444,
+  "min_battery_mah": 9167,
+  "selected_battery_mah": 2500,
+  "solar_wh_per_day": 4.8,
+  "net_wh_per_day": -4.24,
+  "avg_current_ma_at_battery": 101.9
+ },
+ "uv_sweep": [
+  [
+   0,
+   0.34,
+   91,
+   343,
+   4.46
+  ],
+  [
+   2,
+   4.69,
+   1268,
+   4755,
+   0.11
+  ],
+  [
+   4,
+   9.04,
+   2444,
+   9167,
+   -4.24
+  ],
+  [
+   6,
+   13.4,
+   3621,
+   13578,
+   -8.6
+  ],
+  [
+   12,
+   26.46,
+   7150,
+   26814,
+   -21.66
+  ]
+ ],
+ "recommended": {
+  "wh_per_day": {
+   "esp32_wifi": 0.20188235294117648,
+   "esp32_sleep": 0.013976470588235292,
+   "camera": 0.049019607843137254,
+   "fan": 0.051470588235294115,
+   "servo": 0.022058823529411766,
+   "relay_uv": 0.0,
+   "uv_led": 3.5294117647058822,
+   "heater": 0.0,
+   "intake_fan": 0.0
+  },
+  "total_wh": 3.87,
+  "mah_per_day": 1045,
+  "min_battery_mah": 3920,
+  "selected_battery_mah": 5000,
+  "solar_wh_per_day": 12.0,
+  "net_wh_per_day": 8.13,
+  "avg_current_ma_at_battery": 43.6
+ },
+ "recommended_with_heater": {
+  "wh_per_day": {
+   "esp32_wifi": 0.20188235294117648,
+   "esp32_sleep": 0.013976470588235292,
+   "camera": 0.049019607843137254,
+   "fan": 0.051470588235294115,
+   "servo": 0.022058823529411766,
+   "relay_uv": 0.0,
+   "uv_led": 3.5294117647058822,
+   "heater": 2.7450980392156867,
+   "intake_fan": 0.0
+  },
+  "total_wh": 6.61,
+  "mah_per_day": 1787,
+  "min_battery_mah": 6702,
+  "selected_battery_mah": 5000,
+  "solar_wh_per_day": 12.0,
+  "net_wh_per_day": 5.39,
+  "avg_current_ma_at_battery": 74.5
+ },
+ "recommended_full": {
+  "wh_per_day": {
+   "esp32_wifi": 0.20188235294117648,
+   "esp32_sleep": 0.013976470588235292,
+   "camera": 0.049019607843137254,
+   "fan": 0.051470588235294115,
+   "servo": 0.022058823529411766,
+   "relay_uv": 0.0,
+   "uv_led": 3.5294117647058822,
+   "heater": 2.7450980392156867,
+   "intake_fan": 2.1176470588235294
+  },
+  "total_wh": 8.73,
+  "mah_per_day": 2360,
+  "min_battery_mah": 8849,
+  "selected_battery_mah": 5000,
+  "solar_wh_per_day": 12.0,
+  "net_wh_per_day": 3.27,
+  "avg_current_ma_at_battery": 98.3
+ }
+}

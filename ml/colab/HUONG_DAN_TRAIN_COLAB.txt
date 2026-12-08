@@ -1,0 +1,116 @@
+HƯỚNG DẪN TRAIN AI NHẬN DIỆN CÔN TRÙNG TRÊN GOOGLE COLAB (IP102 + Xie24 + INSECT204)
+Đồ án IoT Nhóm 12 - Bẫy côn trùng thông minh
+=====================================================================================
+
+Cần có: tài khoản Google (để dùng Colab + Drive) và tài khoản Kaggle (miễn phí).
+Thời gian: khoảng 1,5-3 giờ trên GPU T4 miễn phí với 12 vòng học (IP102 có khoảng 75.000 ảnh).
+Không cần cài gì trên máy.
+
+
+BƯỚC 1 - Lấy file kaggle.json (chỉ làm 1 lần)
+-----------------------------------------------
+1. Vào https://www.kaggle.com, đăng nhập.
+2. Mở trang bộ dữ liệu https://www.kaggle.com/datasets/rtlmhjbn/ip02-dataset
+   (nếu có nút "Download" hoặc "I Understand and Accept" thì bấm để đồng ý điều khoản).
+3. Bấm ảnh đại diện (góc phải trên) → Settings → kéo xuống mục "API" → bấm "Create New Token".
+   Trình duyệt sẽ tải về file kaggle.json. Giữ file này, không gửi cho người khác.
+
+
+BƯỚC 2 - Mở notebook trên Colab
+--------------------------------
+1. Vào https://colab.research.google.com
+2. File → Upload notebook → chọn file train_insect_colab.ipynb.
+3. Runtime → Change runtime type → Hardware accelerator: chọn "T4 GPU" → Save.
+
+
+BƯỚC 3 (TUỲ CHỌN) - Thêm Xie24 và INSECT204
+--------------------------------------------
+Chỉ IP102 là đủ để chạy. Muốn thêm hai bộ kia:
+1. Mở Google Drive, tạo thư mục:  My Drive/insect_trap
+2. Xie24: nén thư mục "Xie dataset" (trong kho natgeo_insect) thành file "Xie dataset.zip",
+   tải lên My Drive/insect_trap/
+3. INSECT204: tải lên dạng thư mục "INSECT204" hoặc file "INSECT204" kèm đuôi .zip.
+   Nếu dùng file zip, sửa dòng INSECT204_PATH ở ô CẤU HÌNH thành ... + "/INSECT204.zip"
+Trong mỗi bộ, thư mục chứa ảnh phải mang tên loài (ví dụ ".../Coccinella septempunctata/abc.jpg").
+
+
+BƯỚC 4 - Chạy
+--------------
+1. Runtime → Run all.
+2. Colab hỏi quyền truy cập Google Drive → bấm "Connect to Google Drive" → chọn tài khoản → Allow.
+3. Ô "TẢI IP102" hiện nút "Choose files" → chọn file kaggle.json ở Bước 1.
+   (File được lưu lại trên Drive, lần sau không hỏi nữa.)
+4. Đợi. Mỗi vòng học in ra một dòng, ví dụ:
+     Vòng 3/12: loss 1.842 | val 61.5% | 9.8 phút/vòng (còn ~88 phút)
+   Không cần ngồi canh, nhưng để tab Colab mở. Colab miễn phí tự ngắt nếu bỏ máy quá lâu.
+
+NẾU BỊ NGẮT GIỮA CHỪNG: mở lại notebook, chọn lại GPU, bấm Run all.
+Notebook đọc checkpoint trên Drive và chạy tiếp từ vòng đang dở (dòng "Chạy tiếp từ vòng ...").
+Dữ liệu sẽ phải tải và thu nhỏ lại (khoảng 10 phút), nhưng các vòng đã học không mất.
+
+
+BƯỚC 5 - Lấy kết quả
+---------------------
+Khi chạy xong, ô cuối in "Xong! ..." và trình duyệt tự tải về 2 file:
+    insect_mnv3.onnx   (mô hình)
+    labels.json        (tên loài, có hại/có lợi, ngưỡng tin cậy)
+Nếu trình duyệt chặn tải: lấy trong Google Drive, thư mục My Drive/insect_trap/model/
+(trong đó còn có metrics.json, file kết quả đánh giá để đưa vào báo cáo).
+
+
+BƯỚC 6 - Đưa vào dự án
+-----------------------
+1. Chép đè 2 file (và metrics.json nếu muốn) vào thư mục:  smart-insect-trap\ml\model\
+2. Tắt backend đang chạy (Ctrl + C trong cửa sổ PowerShell), rồi chạy lại:
+     cd smart-insect-trap\cloud
+     $env:MQTT_ENABLE="1"
+     python -m uvicorn app:app --port 8081
+3. Mở dashboard → khung "Thử ảnh côn trùng thật" → chọn ảnh để kiểm tra.
+
+
+ĐỌC KẾT QUẢ (metrics.json / ô "CHỌN NGƯỠNG + ĐÁNH GIÁ")
+--------------------------------------------------------
+- test_top1          : tỉ lệ đoán đúng loài trên tập test. IP102 khó (ảnh ngoài đồng, 102 loài),
+                       với MobileNetV3 kết quả khoảng 55-70% là bình thường.
+- pest_trapped       : tỉ lệ sâu hại bị BẮT (cao là tốt).
+- beneficial_trapped : tỉ lệ côn trùng có lợi bị bắt nhầm (thấp là tốt; chỉ có khi dùng INSECT204).
+- unknown_trapped    : tỉ lệ côn trùng LẠ (loài mô hình chưa từng thấy) bị bắt (thấp là tốt).
+- threshold          : ngưỡng tin cậy đã chọn tự động sao cho côn trùng lạ bị bắt <= 5%.
+- tradeoff           : bảng "ngưỡng → % sâu hại bị bắt / % côn trùng lạ bị bắt".
+                       Muốn bắt nhiều hơn thì hạ ngưỡng, nhưng sẽ bắt nhầm nhiều hơn.
+                       Có thể đổi ngưỡng mà không cần train lại: trước khi chạy backend gõ
+                         $env:CLASSIFY_THRESHOLD="0.6"
+
+
+TUỲ CHỈNH (ô CẤU HÌNH, đầu notebook)
+-------------------------------------
+- EPOCHS          : số vòng học. 12 là cân bằng; 20 cho kết quả tốt hơn một chút nhưng lâu hơn.
+- MAX_PER_CLASS   : giới hạn ảnh mỗi loài (mặc định 1500) để loài đông ảnh không lấn át.
+- MAX_FALSE_TRAP  : mức bắt nhầm côn trùng lạ chấp nhận được (0.05 = 5%).
+- BATCH           : nếu báo lỗi "CUDA out of memory" thì giảm xuống 64.
+
+Sửa vai trò có hại/có lợi:
+  Sau lần chạy đầu, trên Drive có file My Drive/insect_trap/roles.csv, mỗi dòng "tên loài,harmful"
+  hoặc "tên loài,beneficial". IP102 và Xie24 toàn sâu hại; INSECT204 được đoán theo tên
+  (ong, bọ rùa, bọ ngựa, chuồn chuồn, nhện...). Mở file, sửa chỗ sai, rồi chạy lại.
+  Lưu ý: nếu đổi vai trò hoặc thêm/bớt dữ liệu, xoá checkpoint.pt trong My Drive/insect_trap/model/
+  trước khi chạy lại, để học lại từ đầu.
+
+
+LỖI THƯỜNG GẶP
+---------------
+- "GPU: KHÔNG CÓ"            → chưa chọn T4 GPU (Bước 2.3). Chọn xong thì Run all lại.
+- "Không tải được từ Kaggle" → sai kaggle.json, hoặc chưa bấm đồng ý điều khoản ở trang bộ dữ liệu.
+                               Xoá My Drive/insect_trap/kaggle.json rồi chạy lại để tải file mới.
+- "You cannot currently connect to a GPU" → hết hạn mức GPU miễn phí trong ngày, thử lại sau vài giờ.
+- "Không tìm thấy ảnh nào"   → bộ dữ liệu tải về bị lỗi. Runtime → Disconnect and delete runtime, rồi Run all lại.
+
+
+GHI VÀO BÁO CÁO (nguồn dữ liệu)
+--------------------------------
+- IP102: Wu X., Zhan C., Lai Y.-K., Cheng M.-M., Yang J. "IP102: A Large-Scale Benchmark Dataset
+  for Insect Pest Recognition", CVPR 2019. Bản dùng: Kaggle "rtlmhjbn/ip02-dataset".
+- Xie24: trong kho https://github.com/dtnghigithub/natgeo_insect
+- Mô hình: MobileNetV3-Large (timm), khởi tạo từ trọng số ImageNet, fine-tune toàn mạng,
+  chia tập theo nhóm ảnh gần trùng (dHash) để tránh rò rỉ, giữ riêng một số loài làm
+  "côn trùng lạ" để chọn ngưỡng từ chối.

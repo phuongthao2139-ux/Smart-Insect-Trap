@@ -1,0 +1,892 @@
+{
+ "input_size": 224,
+ "mean": [
+  0.485,
+  0.456,
+  0.406
+ ],
+ "std": [
+  0.229,
+  0.224,
+  0.225
+ ],
+ "threshold": 0.8349,
+ "classes": [
+  {
+   "id": 0,
+   "species": "rice leaf roller",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 1
+  },
+  {
+   "id": 1,
+   "species": "rice leaf caterpillar",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 2
+  },
+  {
+   "id": 2,
+   "species": "rice water weevil",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 11
+  },
+  {
+   "id": 3,
+   "species": "Sternochetus frigidus",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 101
+  },
+  {
+   "id": 4,
+   "species": "rice leafhopper",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 12
+  },
+  {
+   "id": 5,
+   "species": "grain spreader thrips",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 13
+  },
+  {
+   "id": 6,
+   "species": "rice shell pest",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 14
+  },
+  {
+   "id": 7,
+   "species": "grub",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 15
+  },
+  {
+   "id": 8,
+   "species": "mole cricket",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 16
+  },
+  {
+   "id": 9,
+   "species": "wireworm",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 17
+  },
+  {
+   "id": 10,
+   "species": "white margined moth",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 18
+  },
+  {
+   "id": 11,
+   "species": "black cutworm",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 19
+  },
+  {
+   "id": 12,
+   "species": "large cutworm",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 20
+  },
+  {
+   "id": 13,
+   "species": "paddy stem maggot",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 3
+  },
+  {
+   "id": 14,
+   "species": "red spider",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 22
+  },
+  {
+   "id": 15,
+   "species": "corn borer",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 23
+  },
+  {
+   "id": 16,
+   "species": "army worm",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 24
+  },
+  {
+   "id": 17,
+   "species": "aphids",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 25
+  },
+  {
+   "id": 18,
+   "species": "Potosiabre vitarsis",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 26
+  },
+  {
+   "id": 19,
+   "species": "peach borer",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 27
+  },
+  {
+   "id": 20,
+   "species": "english grain aphid",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 28
+  },
+  {
+   "id": 21,
+   "species": "green bug",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 29
+  },
+  {
+   "id": 22,
+   "species": "bird cherry-oataphid",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 30
+  },
+  {
+   "id": 23,
+   "species": "asiatic rice borer",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 4
+  },
+  {
+   "id": 24,
+   "species": "wheat blossom midge",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 31
+  },
+  {
+   "id": 25,
+   "species": "penthaleus major",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 32
+  },
+  {
+   "id": 26,
+   "species": "longlegged spider mite",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 33
+  },
+  {
+   "id": 27,
+   "species": "wheat phloeothrips",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 34
+  },
+  {
+   "id": 28,
+   "species": "wheat sawfly",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 35
+  },
+  {
+   "id": 29,
+   "species": "cerodonta denticornis",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 36
+  },
+  {
+   "id": 30,
+   "species": "beet fly",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 37
+  },
+  {
+   "id": 31,
+   "species": "flea beetle",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 38
+  },
+  {
+   "id": 32,
+   "species": "cabbage army worm",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 39
+  },
+  {
+   "id": 33,
+   "species": "beet army worm",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 40
+  },
+  {
+   "id": 34,
+   "species": "yellow rice borer",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 5
+  },
+  {
+   "id": 35,
+   "species": "Beet spot flies",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 41
+  },
+  {
+   "id": 36,
+   "species": "meadow moth",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 42
+  },
+  {
+   "id": 37,
+   "species": "beet weevil",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 43
+  },
+  {
+   "id": 38,
+   "species": "sericaorient alismots chulsky",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 44
+  },
+  {
+   "id": 39,
+   "species": "alfalfa weevil",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 45
+  },
+  {
+   "id": 40,
+   "species": "flax budworm",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 46
+  },
+  {
+   "id": 41,
+   "species": "alfalfa plant bug",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 47
+  },
+  {
+   "id": 42,
+   "species": "tarnished plant bug",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 48
+  },
+  {
+   "id": 43,
+   "species": "lytta polita",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 50
+  },
+  {
+   "id": 44,
+   "species": "rice gall midge",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 6
+  },
+  {
+   "id": 45,
+   "species": "legume blister beetle",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 51
+  },
+  {
+   "id": 46,
+   "species": "therioaphis maculata Buckton",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 53
+  },
+  {
+   "id": 47,
+   "species": "odontothrips loti",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 54
+  },
+  {
+   "id": 48,
+   "species": "Thrips",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 55
+  },
+  {
+   "id": 49,
+   "species": "alfalfa seed chalcid",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 56
+  },
+  {
+   "id": 50,
+   "species": "Pieris canidia",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 57
+  },
+  {
+   "id": 51,
+   "species": "Limacodidae",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 59
+  },
+  {
+   "id": 52,
+   "species": "Viteus vitifoliae",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 60
+  },
+  {
+   "id": 53,
+   "species": "Rice Stemfly",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 7
+  },
+  {
+   "id": 54,
+   "species": "Colomerus vitis",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 61
+  },
+  {
+   "id": 55,
+   "species": "Brevipoalpus lewisi McGregor",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 62
+  },
+  {
+   "id": 56,
+   "species": "oides decempunctata",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 63
+  },
+  {
+   "id": 57,
+   "species": "Polyphagotarsonemus latus",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 64
+  },
+  {
+   "id": 58,
+   "species": "Pseudococcus comstocki Kuwana",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 65
+  },
+  {
+   "id": 59,
+   "species": "parathrene regalis",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 66
+  },
+  {
+   "id": 60,
+   "species": "Ampelophaga",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 67
+  },
+  {
+   "id": 61,
+   "species": "Lycorma delicatula",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 68
+  },
+  {
+   "id": 62,
+   "species": "Xylotrechus",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 69
+  },
+  {
+   "id": 63,
+   "species": "brown plant hopper",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 8
+  },
+  {
+   "id": 64,
+   "species": "Miridae",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 71
+  },
+  {
+   "id": 65,
+   "species": "Trialeurodes vaporariorum",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 72
+  },
+  {
+   "id": 66,
+   "species": "Erythroneura apicalis",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 73
+  },
+  {
+   "id": 67,
+   "species": "Papilio xuthus",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 74
+  },
+  {
+   "id": 68,
+   "species": "Panonchus citri McGregor",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 75
+  },
+  {
+   "id": 69,
+   "species": "Phyllocoptes oleiverus ashmead",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 76
+  },
+  {
+   "id": 70,
+   "species": "Icerya purchasi Maskell",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 77
+  },
+  {
+   "id": 71,
+   "species": "Unaspis yanonensis",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 78
+  },
+  {
+   "id": 72,
+   "species": "Ceroplastes rubens",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 79
+  },
+  {
+   "id": 73,
+   "species": "Chrysomphalus aonidum",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 80
+  },
+  {
+   "id": 74,
+   "species": "white backed plant hopper",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 9
+  },
+  {
+   "id": 75,
+   "species": "Parlatoria zizyphus Lucus",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 81
+  },
+  {
+   "id": 76,
+   "species": "Nipaecoccus vastalor",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 82
+  },
+  {
+   "id": 77,
+   "species": "Aleurocanthus spiniferus",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 83
+  },
+  {
+   "id": 78,
+   "species": "Tetradacus c Bactrocera minax",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 84
+  },
+  {
+   "id": 79,
+   "species": "Dacus dorsalis(Hendel)",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 85
+  },
+  {
+   "id": 80,
+   "species": "Bactrocera tsuneonis",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 86
+  },
+  {
+   "id": 81,
+   "species": "Prodenia litura",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 87
+  },
+  {
+   "id": 82,
+   "species": "Adristyrannus",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 88
+  },
+  {
+   "id": 83,
+   "species": "Phyllocnistis citrella Stainton",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 89
+  },
+  {
+   "id": 84,
+   "species": "Toxoptera citricidus",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 90
+  },
+  {
+   "id": 85,
+   "species": "small brown plant hopper",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 10
+  },
+  {
+   "id": 86,
+   "species": "Toxoptera aurantii",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 91
+  },
+  {
+   "id": 87,
+   "species": "Aphis citricola Vander Goot",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 92
+  },
+  {
+   "id": 88,
+   "species": "Scirtothrips dorsalis Hood",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 93
+  },
+  {
+   "id": 89,
+   "species": "Dasineura sp",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 94
+  },
+  {
+   "id": 90,
+   "species": "Lawana imitata Melichar",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 95
+  },
+  {
+   "id": 91,
+   "species": "Salurnis marginella Guerr",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 96
+  },
+  {
+   "id": 92,
+   "species": "Deporaus marginatus Pascoe",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 97
+  },
+  {
+   "id": 93,
+   "species": "Chlumetia transversa",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 98
+  },
+  {
+   "id": 94,
+   "species": "Mango flat beak leafhopper",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 99
+  },
+  {
+   "id": 95,
+   "species": "Rhytidodera bowrinii white",
+   "role": "harmful",
+   "sources": [
+    "IP102"
+   ],
+   "ip102_id": 100
+  }
+ ],
+ "rule": "trap neu role==harmful va prob>=threshold, nguoc lai tha",
+ "trained_on": [
+  "IP102"
+ ],
+ "ip102_holdout_unknown": [
+  "yellow cutworm",
+  "Locustoidea",
+  "blister beetle",
+  "Apolygus lucorum",
+  "Cicadella viridis",
+  "Cicadellidae"
+ ]
+}
